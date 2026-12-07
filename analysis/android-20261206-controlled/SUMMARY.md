@@ -12,3 +12,15 @@ Context capacity is 3,072 positions; prompt plus returned output is a separate l
 Host first/inter-token arrivals include USB ADB forward. Runtime prefill and decode are the preferred performance measurements. Charging, screen-off state, stock DVFS, missing ambient measurement, and thermal service limitations accompany conclusions.
 
 Mac comparison must retain the existing n=1 exploratory limitation. Android repeats do not retroactively validate the Mac protocol.
+
+## Plots
+
+![Controlled Decode Throughput (`n=3` means ± SD)](decode_throughput.png)
+
+![Prefill, Request Wall, Sampled RSS, and Peak SoC Temperature (`n=3` means ± SD)](latency_memory_thermal.png)
+
+![Quantization Crossover & DVFS Confounder Resolution](quantization_crossover_and_dvfs.png)
+
+![KV-Cache & Monitor Overhead Substudies](kv_and_overhead_substudies.png)
+
+![Full Controlled Session Telemetry](session_telemetry.png)

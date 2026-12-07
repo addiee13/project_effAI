@@ -32,6 +32,12 @@ The controlled `--stage full` protocol eliminated both exploratory limitations:
 - **At `1.5B` (`1,013 MiB` Q4 vs. `1,763 MiB` Q8), DRAM bandwidth dominates:** `Q4_K_M` wins decode throughput decisively by **+20% to +27%** and prefill by **+11% to +14%** while saving ~`690 MiB` RSS.
 - **At `0.5B` (`463 MiB` Q4 vs. `639 MiB` Q8), kernel unpacking overhead outweighs the smaller `176 MiB` weight difference:** even at identical `~31–34 °C` starting temperatures and unthrottled `1.82 GHz` clocks, **`Q8_0` slightly outperforms `Q4_K_M` on decode (+1.8% to +4.8%) and strongly on prefill (+14% to +17%)**, while **`Q4_K_M` still reduces sampled peak process RSS by ~110–175 MiB (−19% to −24%)**.
 
+![Model-Size × Quantization Crossover & DVFS Confounder Resolution](../analysis/android-20261206-controlled/quantization_crossover_and_dvfs.png)
+
+![Controlled Decode Throughput (`n=3` means ± SD)](../analysis/android-20261206-controlled/decode_throughput.png)
+
+![Controlled Prefill, Request Wall, RSS Memory, and Peak SoC Temperature (`n=3` means ± SD)](../analysis/android-20261206-controlled/latency_memory_thermal.png)
+
 ### Side-by-Side Exploratory (`n=1` Confounded) vs. Controlled (`n=3` Thermally Gated) Comparison
 
 | Size & Workload | Variant | Exploratory `n=1` Peak SoC / `policy6` | Exploratory `n=1` Decode | Controlled `n=3` Gate → Peak SoC | Controlled `policy6` Mean | Controlled Prefill (mean ± SD) | Controlled Decode (mean ± SD) | Controlled RSS (MiB) |
@@ -75,3 +81,11 @@ The controlled `--stage full` protocol eliminated both exploratory limitations:
 - **KV `f16` (`n=3`):** prefill `7.58 ± 0.09 tok/s` (`270.32 ± 3.14 s`), decode `3.774 ± 0.004 tok/s` (`33.91 ± 0.03 s`), sampled peak RSS `1115.1 ± 85.4 MiB`.
 - **KV `q8_0` (`n=3`):** prefill `7.15 ± 0.01 tok/s` (`286.50 ± 0.28 s`, `−5.7%`), decode `3.139 ± 0.010 tok/s` (`40.78 ± 0.13 s`, **`−16.8%`**), sampled peak RSS `1171.4 ± 0.1 MiB`.
 - **Interpretation:** Because Qwen2.5-1.5B uses Grouped-Query Attention (GQA, 2 KV heads), the full 3,072-position `f16` KV allocation is already small (`84.00 MiB` vs. `44.62 MiB` for `q8_0`), so `q8_0` KV quantization/dequantization overhead inside CPU Flash Attention reduces decode throughput by **16.8%** without lowering overall process RSS at a 3,072-token context window.
+
+![KV-Cache Substudy & ADB Monitor Overhead Substudy (`n=3` means ± SD)](../analysis/android-20261206-controlled/kv_and_overhead_substudies.png)
+
+---
+
+## 5. Full 12.6-Hour Session Telemetry (`22,571` 2-Second Samples)
+
+![Full Controlled Session Telemetry (SoC/Battery Temp, Process CPU %, and Process RSS)](../analysis/android-20261206-controlled/session_telemetry.png)

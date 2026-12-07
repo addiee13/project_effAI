@@ -16,6 +16,8 @@ These are **48 exploratory observations, n=1 per configuration/device**. They su
 
 ![Largest-condition comparison](analysis/two-device-android-20261115-presentation-usb/largest_condition_comparison.png)
 
+![Controlled Android n=3 Crossover & DVFS Resolution](analysis/android-20261206-controlled/quantization_crossover_and_dvfs.png)
+
 At 2,048 input / 512 output tokens, Android 1.5B Q8_0 decoded at 2.993 tokens/s, with 463.64 s request wall time and 1,677 MiB sampled peak RSS; Q4_K_M observed 3.583 tokens/s, 420.60 s, and 1,292 MiB. Android inference energy is unavailable. Mac energy estimates cover CPU/GPU/ANE components during the request, not whole-device or isolated decode energy. Different CPU kernels, operating systems, thermal histories, memory accounting, and sensor cadences prevent a hardware-only causal comparison.
 
 ## Regenerate the published analysis

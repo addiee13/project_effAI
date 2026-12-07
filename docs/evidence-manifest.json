@@ -1054,18 +1054,18 @@
     },
     {
       "path": "results/android-20261206-controlled/audit/analysis.txt",
-      "bytes": 1216,
-      "sha256": "be33bfe279f0129ff8a22b52b0696e53dda75b7ed3fd6668e59a52afac20fc26"
+      "bytes": 1150,
+      "sha256": "0a0b3807e763cba8fb66ff68865927e7fc9fb63d55f6acb0f86592dcaca3d242"
     },
     {
       "path": "results/android-20261206-controlled/audit/console.txt",
-      "bytes": 580287,
-      "sha256": "625a24048c9b2cfe0ab70f953f2ffb6e4a4c8ee4984426485c1d21176cd15173"
+      "bytes": 601728,
+      "sha256": "457fe5f174614e2d5b2fbfd2641ef2c5fb156f8b8f7d53e7ea792215d23779c5"
     },
     {
       "path": "results/android-20261206-controlled/console.txt",
-      "bytes": 580287,
-      "sha256": "625a24048c9b2cfe0ab70f953f2ffb6e4a4c8ee4984426485c1d21176cd15173"
+      "bytes": 601728,
+      "sha256": "457fe5f174614e2d5b2fbfd2641ef2c5fb156f8b8f7d53e7ea792215d23779c5"
     },
     {
       "path": "results/android-20261206-controlled/core-harness.py",
@@ -1114,13 +1114,163 @@
     },
     {
       "path": "results/android-20261206-controlled/progress.json",
-      "bytes": 169,
-      "sha256": "bc4cbc169afc1e918d669bdc99954504d19fa437bce0f834cdde083201f7a6ac"
+      "bytes": 150,
+      "sha256": "6c650cd323feb44a7cae8b7a43e37155cd0b6074ad85c5f94c8451d249278b92"
     },
     {
       "path": "results/android-20261206-controlled/provenance.json",
       "bytes": 2700,
       "sha256": "97db8b56b05ef4765a0c08e81064c98b01fe820e7d6f80013578245acfba86f2"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r0-attempt1/preload-gate.json",
+      "bytes": 32891,
+      "sha256": "946f1ef88c905f5f464f5394ae6a1612ef85fc92deb6cae0b33625c18b4c3737"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r0-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r0-attempt1/request-gate.json",
+      "bytes": 10565,
+      "sha256": "fe8eb6c41860e0c222edb4790b645bd5bb98439eb705c8524d24d46fee059cef"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r0-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "b9f831636e3ed53e9052024998ffa74021a4747b8037eb6cfe85a55b96d90bcd"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r0-attempt1/result.json",
+      "bytes": 26970,
+      "sha256": "8546c41662139049cab588979afd077fbea2d1fb2af57c6f7f31fca07c7d681f"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r0-attempt1/server-props.json",
+      "bytes": 4429,
+      "sha256": "59fabb3551a3fb6023a3d98ff8b04d4e1311dcf829859df493a368844e48051d"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r0-attempt1/server.txt",
+      "bytes": 20481,
+      "sha256": "9af378ef776be52356b2fe8cc984e5a6b797b2435a14e51b35690611d68e9a79"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r0-attempt1/state.json",
+      "bytes": 4648,
+      "sha256": "03d772d2d6e9d5b46dbf01217de7b47b025005e8bfce56e8badfbd5842cbfdf3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r0-attempt1/stream.jsonl",
+      "bytes": 41092,
+      "sha256": "b02eefcc88342348a9463dbe09f31d470a27296164b524a20edf2fc783f5feca"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r1-attempt1/preload-gate.json",
+      "bytes": 32993,
+      "sha256": "785650dbf081639b915055193f80a4303b41331c1c120656d95f7e5985ca3af3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r1-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r1-attempt1/request-gate.json",
+      "bytes": 623,
+      "sha256": "80036599fa57fef15f2b1cabc7a1690cddba9f5a04c6867d626e32c63fcc8e62"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r1-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "b9f831636e3ed53e9052024998ffa74021a4747b8037eb6cfe85a55b96d90bcd"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r1-attempt1/result.json",
+      "bytes": 26539,
+      "sha256": "99a892862ed782cd691de408cfbdd4285daf19ebdc14f2678e96ac8e7dca2908"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r1-attempt1/state.json",
+      "bytes": 4227,
+      "sha256": "88f8e1fb656a134d8369b99f5607c1d612ec214a24d84f3eb5b6457e539c4be7"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r1-attempt1/stream.jsonl",
+      "bytes": 41093,
+      "sha256": "ec50b76048f78a5fd3eb6db9ca148eff82dfcb42b0d74a26f4953a0dd5976884"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r2-attempt1/preload-gate.json",
+      "bytes": 35456,
+      "sha256": "6454b0ea702e11a6e71470f3f29c3eacc4a7accfa09dc9bf95bf947deee1a9b4"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r2-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r2-attempt1/request-gate.json",
+      "bytes": 627,
+      "sha256": "7940917082aeb10524ff8dad8e2ad50eca10052f64244ea475228b838d3a41a4"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r2-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "b9f831636e3ed53e9052024998ffa74021a4747b8037eb6cfe85a55b96d90bcd"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r2-attempt1/result.json",
+      "bytes": 26564,
+      "sha256": "7323e69dc77eb5a5d034f6182f597f60639884faef354a7bdb736be0159b55ea"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r2-attempt1/state.json",
+      "bytes": 4234,
+      "sha256": "14cb865b75b978e9e26ca0846d931c17a88d1dca06530c00d8bebd833b4967cc"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r2-attempt1/stream.jsonl",
+      "bytes": 41100,
+      "sha256": "0f4270fc7de05b56c51137ca4b94013ab37a156cedba0e3da09c6f9a08495c28"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r3-attempt1/preload-gate.json",
+      "bytes": 63414,
+      "sha256": "2d528b3c1332b08f83ef8391a74bc18af651f159bc7dd10baae3a39f13048d5e"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r3-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r3-attempt1/request-gate.json",
+      "bytes": 614,
+      "sha256": "8cdac8defebc14642a94b64be64d48989037620af61e0cf5c08c86d1ba0086df"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r3-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "b9f831636e3ed53e9052024998ffa74021a4747b8037eb6cfe85a55b96d90bcd"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r3-attempt1/result.json",
+      "bytes": 26537,
+      "sha256": "25fb0f60c0f17d35d162d3ec5974866a2fab16a26f509121b93a40919302643f"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r3-attempt1/state.json",
+      "bytes": 4218,
+      "sha256": "91cb44f5f0b0cd1ca7719e2ac5ed9f250844728fecbd0b528733620982bc9022"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/kv-q8-r3-attempt1/stream.jsonl",
+      "bytes": 41084,
+      "sha256": "9beacbea0ac2a2a1360c938c07aa2fa3c37f629f50c196b7eac48026981704ce"
     },
     {
       "path": "results/android-20261206-controlled/runs/overhead-pair0-rss0-attempt1/auxiliary-warmup-stream.jsonl",
@@ -4924,8 +5074,8 @@
     },
     {
       "path": "results/android-20261206-controlled/sensors.jsonl.gz",
-      "bytes": 5730671,
-      "sha256": "ec867322efddfe158bfc9001cbc0ad736bf3507567adb9087d63084228ecf0a0"
+      "bytes": 6015253,
+      "sha256": "04c74a1226283e542cd789fce326149da6fa134610dded73a688fcd628b2c14d"
     },
     {
       "path": "results/android-20261206-controlled/study.json",
@@ -4934,8 +5084,8 @@
     },
     {
       "path": "results/android-20261206-controlled/summary.jsonl",
-      "bytes": 2328568,
-      "sha256": "322d9455cb689bdef857ea08ebedf46a4113cc8513ac1024a7bf78e46a518874"
+      "bytes": 2426404,
+      "sha256": "96ebc9e7fdd317e1c12ffad2358eceb5cbd4fc03f65a12c2d517e9239310beab"
     },
     {
       "path": "results/android-20261206-pilot-dotprod/audit/analysis.txt",

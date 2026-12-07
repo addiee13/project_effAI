@@ -1,7 +1,7 @@
 {
   "session": "android-20261206-controlled",
   "planned_tasks": 106,
-  "validated_tasks": 102,
+  "validated_tasks": 106,
   "validated_main_observations": 72,
   "scope": "strict repeated Android experiment",
   "aggregation": "means and sample SD across available valid repeats; coverage audited",
@@ -11,12 +11,7 @@
   "expected_main_observations": 72,
   "adopted_full_matrix_configurations": 24,
   "adopted_full_matrix_observations": 72,
-  "missing_tasks": [
-    "kv-q8-r0",
-    "kv-q8-r1",
-    "kv-q8-r2",
-    "kv-q8-r3"
-  ],
+  "missing_tasks": [],
   "invalid_or_failed_records": [],
   "minimum_repeat_gap_seconds": 121.09407901763916,
   "energy_status": "unavailable: no validated meter/counter; charging",

@@ -49,12 +49,15 @@ def main():
             for key, name in [('harness_sha256', 'harness.py'), ('core_harness_sha256', 'core-harness.py'), ('study_sha256', 'study.json'), ('models_sha256', 'models.json'), ('corpus_sha256', 'corpus-v1.txt')]:
                 if key in provenance and digest(folder / name) != provenance[key]:
                     errors.append(f'frozen {key} mismatch: {session}')
+    ctrl_audit = json.loads((ROOT / 'analysis/android-20261206-controlled/audit.json').read_text())
+    if ctrl_audit['validated_tasks'] != 106 or ctrl_audit['validated_main_observations'] != 72 or ctrl_audit['configurations_with_three_observations'] != 24 or ctrl_audit['invalid_or_failed_records']:
+        errors.append('controlled Android session expected 106/106 validated tasks and 72/72 (24x3) main observations with 0 failures')
     paired = json.loads((ROOT / 'analysis/two-device-android-20261115-presentation-usb/audit.json').read_text())
     if not paired['all_24_matched'] or paired['workload_identity_issues']:
         errors.append('paired workload audit failed')
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'PASS: {len(listed)} raw files match SHA-256; frozen inputs match; 24 observations/device and 24 identical workload pairs.')
+    print(f'PASS: {len(listed)} raw files match SHA-256; frozen inputs match; 24 exploratory pairs and 72/72 (24x3, 106/106 tasks) controlled Android observations verified.')
 
 
 if __name__ == '__main__':

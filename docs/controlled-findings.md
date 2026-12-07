@@ -72,4 +72,6 @@ The controlled `--stage full` protocol eliminated both exploratory limitations:
 
 ## 4. Long-Context KV-Cache Substudy (`qwen15_q4`, `2048/128`, `f16` vs. `q8_0` KV)
 
-- **KV `f16` (`n=3`):** prefill `7.58 ± 0.09 tok/s`, decode `3.774 ± 0.004 tok/s`, sampled peak RSS `1115.1 MiB`.
+- **KV `f16` (`n=3`):** prefill `7.58 ± 0.09 tok/s` (`270.32 ± 3.14 s`), decode `3.774 ± 0.004 tok/s` (`33.91 ± 0.03 s`), sampled peak RSS `1115.1 ± 85.4 MiB`.
+- **KV `q8_0` (`n=3`):** prefill `7.15 ± 0.01 tok/s` (`286.50 ± 0.28 s`, `−5.7%`), decode `3.139 ± 0.010 tok/s` (`40.78 ± 0.13 s`, **`−16.8%`**), sampled peak RSS `1171.4 ± 0.1 MiB`.
+- **Interpretation:** Because Qwen2.5-1.5B uses Grouped-Query Attention (GQA, 2 KV heads), the full 3,072-position `f16` KV allocation is already small (`84.00 MiB` vs. `44.62 MiB` for `q8_0`), so `q8_0` KV quantization/dequantization overhead inside CPU Flash Attention reduces decode throughput by **16.8%** without lowering overall process RSS at a 3,072-token context window.

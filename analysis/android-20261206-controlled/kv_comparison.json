@@ -30,5 +30,37 @@
     "peak_soc_temperature_celsius_sd": 2.6099264357448813,
     "mean_process_cpu_percent_one_core_100_mean": 391.3295446055052,
     "mean_process_cpu_percent_one_core_100_sd": 0.6918613969127806
+  },
+  {
+    "model_id": "qwen15_q4",
+    "input_tokens": 2048,
+    "output_tokens": 128,
+    "cache_type": "q8_0",
+    "n": 3,
+    "source_run_ids": [
+      "kv-q8-r1-attempt1",
+      "kv-q8-r2-attempt1",
+      "kv-q8-r3-attempt1"
+    ],
+    "prefill_seconds_mean": 286.4966293333333,
+    "prefill_seconds_sd": 0.28143810130353875,
+    "prefill_tokens_per_second_mean": 7.148430761716767,
+    "prefill_tokens_per_second_sd": 0.007025992118963294,
+    "decode_seconds_mean": 40.778266333333335,
+    "decode_seconds_sd": 0.12595576622502525,
+    "decode_tokens_per_second_mean": 3.138946908386674,
+    "decode_tokens_per_second_sd": 0.009682410151852646,
+    "request_wall_seconds_mean": 327.2918434999883,
+    "request_wall_seconds_sd": 0.17132385365569347,
+    "ttft_host_arrival_seconds_mean": 286.5093155973591,
+    "ttft_host_arrival_seconds_sd": 0.28193765285747846,
+    "itl_host_arrival_median_seconds_mean": 0.31967588898260146,
+    "itl_host_arrival_median_seconds_sd": 0.000892595342927656,
+    "sampled_peak_rss_mib_mean": 1171.4309895833333,
+    "sampled_peak_rss_mib_sd": 0.0921356227621588,
+    "peak_soc_temperature_celsius_mean": 83.658,
+    "peak_soc_temperature_celsius_sd": 0.537069827862261,
+    "mean_process_cpu_percent_one_core_100_mean": 391.77507713449313,
+    "mean_process_cpu_percent_one_core_100_sd": 0.8641007187834252
   }
 ]

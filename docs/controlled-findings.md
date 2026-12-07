@@ -1,6 +1,6 @@
 # Controlled Android Repeated Study (`n=3`): Resolving the Presentation `0.5B` Q4 vs. Q8 Anomaly
 
-**Coverage status (`android-20261206-controlled`):** `54/72` validated main runs across `18/24` complete `n=3` configurations (`0` failed/invalid records; fixed pre-study idle baseline `32.8203 °C`; minimum observed repeat gap `121.1 s` ≥ `120 s`).
+**Coverage status (`android-20261206-controlled`):** `63/72` validated main runs across `21/24` complete `n=3` configurations (`0` failed/invalid records; fixed pre-study idle baseline `32.8203 °C`; minimum observed repeat gap `121.1 s` ≥ `120 s`).
 
 *(Methodological boundary: Controlled `n=3` runs use `llama-server-cpu-c80a55ba` [`armv8.2-a+dotprod+fp16`] over USB ADB and must NOT be pooled with exploratory `n=1` runs or generic ARMv8-a builds. Android energy / J-per-token remains unavailable under USB charging.)*
 
@@ -47,17 +47,17 @@ The controlled `--stage full` protocol eliminated both exploratory limitations:
 | 0.5B `2048/128` | `Q4_K_M` | 85.6°C / 1745 MHz | 7.715 tok/s | *pending* | *pending* | *pending* | *pending* | *pending* |
 | 0.5B `2048/128` | `Q8_0` | 80.5°C / 1808 MHz | 7.787 tok/s | 33.1 → 70.6°C | 1820.0 MHz (n=3) | 22.40 ± 0.02 | **7.734 ± 0.020** | 566.7 |
 | 0.5B `2048/512` | `Q4_K_M` | 85.9°C / 1772 MHz | 7.478 tok/s | *pending* | *pending* | *pending* | *pending* | *pending* |
-| 0.5B `2048/512` | `Q8_0` | 80.0°C / 1807 MHz | 7.482 tok/s | *pending* | *pending* | *pending* | *pending* | *pending* |
+| 0.5B `2048/512` | `Q8_0` | 80.0°C / 1807 MHz | 7.482 tok/s | 33.6 → 72.8°C | 1816.6 MHz (n=3) | 22.51 ± 0.06 | **7.485 ± 0.027** | 619.9 |
 | 1.5B `256/128` | `Q4_K_M` | 88.2°C / 1422 MHz | 5.272 tok/s | 32.9 → 76.5°C | 1800.7 MHz (n=3) | 9.87 ± 0.02 | **5.510 ± 0.037** | 1210.7 |
 | 1.5B `256/128` | `Q8_0` | 79.7°C / 1798 MHz | 4.300 tok/s | 34.0 → 72.3°C | 1815.5 MHz (n=3) | 8.68 ± 0.02 | **4.352 ± 0.007** | 1879.4 |
 | 1.5B `256/512` | `Q4_K_M` | 86.2°C / 1721 MHz | 5.280 tok/s | 33.2 → 81.8°C | 1795.7 MHz (n=3) | 9.89 ± 0.03 | **5.319 ± 0.031** | 1154.6 |
 | 1.5B `256/512` | `Q8_0` | 79.4°C / 1785 MHz | 3.542 tok/s | 32.6 → 73.9°C | 1810.2 MHz (n=3) | 8.72 ± 0.02 | **4.186 ± 0.005** | 1732.2 |
-| 1.5B `1024/128` | `Q4_K_M` | 86.4°C / 1622 MHz | 4.649 tok/s | *pending* | *pending* | *pending* | *pending* | *pending* |
+| 1.5B `1024/128` | `Q4_K_M` | 86.4°C / 1622 MHz | 4.649 tok/s | 34.0 → 80.8°C | 1805.4 MHz (n=3) | 8.90 ± 0.02 | **4.694 ± 0.006** | 1203.7 |
 | 1.5B `1024/128` | `Q8_0` | 79.2°C / 1799 MHz | 3.730 tok/s | 32.6 → 72.2°C | 1810.9 MHz (n=3) | 7.93 ± 0.00 | **3.847 ± 0.014** | 1727.8 |
 | 1.5B `1024/512` | `Q4_K_M` | 86.7°C / 1659 MHz | 4.419 tok/s | 34.5 → 84.6°C | 1799.3 MHz (n=3) | 8.92 ± 0.01 | **4.422 ± 0.035** | 1123.7 |
 | 1.5B `1024/512` | `Q8_0` | 77.9°C / 1797 MHz | 3.622 tok/s | 34.2 → 76.3°C | 1802.9 MHz (n=3) | 7.90 ± 0.01 | **3.651 ± 0.004** | 1951.6 |
 | 1.5B `2048/128` | `Q4_K_M` | 85.4°C / 1662 MHz | 3.741 tok/s | 34.5 → 83.4°C | 1781.7 MHz (n=3) | 7.58 ± 0.09 | **3.774 ± 0.004** | 1115.1 |
-| 1.5B `2048/128` | `Q8_0` | 78.2°C / 1798 MHz | 3.128 tok/s | *pending* | *pending* | *pending* | *pending* | *pending* |
+| 1.5B `2048/128` | `Q8_0` | 78.2°C / 1798 MHz | 3.128 tok/s | 34.5 → 75.9°C | 1797.8 MHz (n=3) | 6.87 ± 0.02 | **3.175 ± 0.004** | 1728.6 |
 | 1.5B `2048/512` | `Q4_K_M` | 86.7°C / 1621 MHz | 3.583 tok/s | 33.8 → 81.6°C | 1802.3 MHz (n=3) | 7.63 ± 0.02 | **3.659 ± 0.009** | 1211.0 |
 | 1.5B `2048/512` | `Q8_0` | 80.0°C / 1796 MHz | 2.993 tok/s | 34.5 → 76.9°C | 1800.0 MHz (n=3) | 6.89 ± 0.07 | **3.043 ± 0.006** | 1744.9 |
 

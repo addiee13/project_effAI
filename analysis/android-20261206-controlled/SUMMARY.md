@@ -1,7 +1,7 @@
 # Android experiment audit
 
-Session: `android-20261206-controlled`. Validated main observations in this session: 54/72; unique main configurations: 18/24.
-Configurations with three observations: 18. Failed/invalid records: 0. The preserved repeated protocol would require 72 main observations; the current presentation scope is 24 once each. Smoke and pilot sessions are separate.
+Session: `android-20261206-controlled`. Validated main observations in this session: 63/72; unique main configurations: 21/24.
+Configurations with three observations: 21. Failed/invalid records: 0. The preserved repeated protocol would require 72 main observations; the current presentation scope is 24 once each. Smoke and pilot sessions are separate.
 
 Each observation is rechecked against its saved prompt, request, final SSE event, output stream count, exact token budgets, no-cache and no-truncation conditions, stop type, frozen thermal policy, and runtime rate denominators.
 

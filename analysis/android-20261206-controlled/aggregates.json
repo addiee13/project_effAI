@@ -256,6 +256,38 @@
     ]
   },
   {
+    "model_id": "qwen05_q8",
+    "input_tokens": 2048,
+    "output_tokens": 512,
+    "cache_type": "f16",
+    "n": 3,
+    "prefill_seconds_mean": 90.97277666666666,
+    "prefill_seconds_sd": 0.2259968922382216,
+    "prefill_tokens_per_second_mean": 22.51232176197953,
+    "prefill_tokens_per_second_sd": 0.05588510790823749,
+    "decode_seconds_mean": 68.407835,
+    "decode_seconds_sd": 0.24950805730276018,
+    "decode_tokens_per_second_mean": 7.484589063737212,
+    "decode_tokens_per_second_sd": 0.02725594944342237,
+    "request_wall_seconds_mean": 159.3966043193359,
+    "request_wall_seconds_sd": 0.4579332503341008,
+    "ttft_host_arrival_seconds_mean": 90.98460406930342,
+    "ttft_host_arrival_seconds_sd": 0.22686267446898373,
+    "itl_host_arrival_median_seconds_mean": 0.13262506935279816,
+    "itl_host_arrival_median_seconds_sd": 0.00047310588632456813,
+    "sampled_peak_rss_mib_mean": 619.8645833333334,
+    "sampled_peak_rss_mib_sd": 0.10953763949504222,
+    "peak_soc_temperature_celsius_mean": 72.822,
+    "peak_soc_temperature_celsius_sd": 2.3972258967398123,
+    "mean_process_cpu_percent_one_core_100_mean": 386.68921733320644,
+    "mean_process_cpu_percent_one_core_100_sd": 1.191575492099681,
+    "source_run_ids": [
+      "qwen05_q8-i2048-o512-f16-r1-attempt1",
+      "qwen05_q8-i2048-o512-f16-r2-attempt1",
+      "qwen05_q8-i2048-o512-f16-r3-attempt1"
+    ]
+  },
+  {
     "model_id": "qwen15_q4",
     "input_tokens": 256,
     "output_tokens": 128,
@@ -317,6 +349,38 @@
       "qwen15_q4-i256-o512-f16-r1-attempt1",
       "qwen15_q4-i256-o512-f16-r2-attempt1",
       "qwen15_q4-i256-o512-f16-r3-attempt1"
+    ]
+  },
+  {
+    "model_id": "qwen15_q4",
+    "input_tokens": 1024,
+    "output_tokens": 128,
+    "cache_type": "f16",
+    "n": 3,
+    "prefill_seconds_mean": 115.00297633333334,
+    "prefill_seconds_sd": 0.2019805673062009,
+    "prefill_tokens_per_second_mean": 8.904135704444023,
+    "prefill_tokens_per_second_sd": 0.015652648194313327,
+    "decode_seconds_mean": 27.266096666666666,
+    "decode_seconds_sd": 0.0372870219021767,
+    "decode_tokens_per_second_mean": 4.694480517262218,
+    "decode_tokens_per_second_sd": 0.006419800908637406,
+    "request_wall_seconds_mean": 142.28274887497537,
+    "request_wall_seconds_sd": 0.19963967726434598,
+    "ttft_host_arrival_seconds_mean": 115.01406056965546,
+    "ttft_host_arrival_seconds_sd": 0.2036203295554148,
+    "itl_host_arrival_median_seconds_mean": 0.21199795797777674,
+    "itl_host_arrival_median_seconds_sd": 0.000526563053002307,
+    "sampled_peak_rss_mib_mean": 1203.6575520833333,
+    "sampled_peak_rss_mib_sd": 6.194167529627459,
+    "peak_soc_temperature_celsius_mean": 80.82,
+    "peak_soc_temperature_celsius_sd": 0.5958254778036918,
+    "mean_process_cpu_percent_one_core_100_mean": 389.75524597276825,
+    "mean_process_cpu_percent_one_core_100_sd": 1.4161921104253823,
+    "source_run_ids": [
+      "qwen15_q4-i1024-o128-f16-r1-attempt1",
+      "qwen15_q4-i1024-o128-f16-r2-attempt1",
+      "qwen15_q4-i1024-o128-f16-r3-attempt1"
     ]
   },
   {
@@ -541,6 +605,38 @@
       "qwen15_q8-i1024-o512-f16-r1-attempt1",
       "qwen15_q8-i1024-o512-f16-r2-attempt1",
       "qwen15_q8-i1024-o512-f16-r3-attempt1"
+    ]
+  },
+  {
+    "model_id": "qwen15_q8",
+    "input_tokens": 2048,
+    "output_tokens": 128,
+    "cache_type": "f16",
+    "n": 3,
+    "prefill_seconds_mean": 298.0053266666667,
+    "prefill_seconds_sd": 0.9861864737955539,
+    "prefill_tokens_per_second_mean": 6.872410459570624,
+    "prefill_tokens_per_second_sd": 0.022699548657044474,
+    "decode_seconds_mean": 40.31291933333333,
+    "decode_seconds_sd": 0.05597177908851115,
+    "decode_tokens_per_second_mean": 3.175164850347414,
+    "decode_tokens_per_second_sd": 0.004407993058064752,
+    "request_wall_seconds_mean": 338.33497320802417,
+    "request_wall_seconds_sd": 0.9839529238361445,
+    "ttft_host_arrival_seconds_mean": 298.0194890556547,
+    "ttft_host_arrival_seconds_sd": 0.9846995055964674,
+    "itl_host_arrival_median_seconds_mean": 0.31521384736212593,
+    "itl_host_arrival_median_seconds_sd": 0.000584288954831097,
+    "sampled_peak_rss_mib_mean": 1728.5885416666667,
+    "sampled_peak_rss_mib_sd": 37.89632091799237,
+    "peak_soc_temperature_celsius_mean": 75.918,
+    "peak_soc_temperature_celsius_sd": 1.074139655724522,
+    "mean_process_cpu_percent_one_core_100_mean": 392.16170349551373,
+    "mean_process_cpu_percent_one_core_100_sd": 0.3729669115574373,
+    "source_run_ids": [
+      "qwen15_q8-i2048-o128-f16-r1-attempt1",
+      "qwen15_q8-i2048-o128-f16-r2-attempt1",
+      "qwen15_q8-i2048-o128-f16-r3-attempt1"
     ]
   },
   {

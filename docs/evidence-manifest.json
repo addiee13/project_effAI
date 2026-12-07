@@ -1054,18 +1054,18 @@
     },
     {
       "path": "results/android-20261206-controlled/audit/analysis.txt",
-      "bytes": 1643,
-      "sha256": "92bdb783fb6fe6419234c4ac4d36fa597a0eedc2525bb3bab83f7995bd431329"
+      "bytes": 1216,
+      "sha256": "be33bfe279f0129ff8a22b52b0696e53dda75b7ed3fd6668e59a52afac20fc26"
     },
     {
       "path": "results/android-20261206-controlled/audit/console.txt",
-      "bytes": 523604,
-      "sha256": "1d70ded4a8e0679aa40bdfddb65c31d8abd2817cf28ecafdf85a641006649726"
+      "bytes": 580287,
+      "sha256": "625a24048c9b2cfe0ab70f953f2ffb6e4a4c8ee4984426485c1d21176cd15173"
     },
     {
       "path": "results/android-20261206-controlled/console.txt",
-      "bytes": 523604,
-      "sha256": "1d70ded4a8e0679aa40bdfddb65c31d8abd2817cf28ecafdf85a641006649726"
+      "bytes": 580287,
+      "sha256": "625a24048c9b2cfe0ab70f953f2ffb6e4a4c8ee4984426485c1d21176cd15173"
     },
     {
       "path": "results/android-20261206-controlled/core-harness.py",
@@ -1114,8 +1114,8 @@
     },
     {
       "path": "results/android-20261206-controlled/progress.json",
-      "bytes": 168,
-      "sha256": "a08f7d5024834b7dea4671c4838a5b28da7c918a98b1d261468d0baf45ff5485"
+      "bytes": 169,
+      "sha256": "bc4cbc169afc1e918d669bdc99954504d19fa437bce0f834cdde083201f7a6ac"
     },
     {
       "path": "results/android-20261206-controlled/provenance.json",
@@ -1651,6 +1651,436 @@
       "path": "results/android-20261206-controlled/runs/qwen05_q4-i1024-o512-f16-warmup-attempt1/stream.jsonl",
       "bytes": 115044,
       "sha256": "b64efeb308ae01fb1ce2636f18439d9803d28b81b2efca6a22b3742c21d133da"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r1-attempt1/preload-gate.json",
+      "bytes": 30483,
+      "sha256": "c4c43a9d47229c8cfb8793bacfbeeb208480b038018397d1c68805cd78405f8b"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r1-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r1-attempt1/request-gate.json",
+      "bytes": 625,
+      "sha256": "721dbe49790f955900e9692e247ee75c5bcb563da173b5630716bc493c18959c"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r1-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "b9f831636e3ed53e9052024998ffa74021a4747b8037eb6cfe85a55b96d90bcd"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r1-attempt1/result.json",
+      "bytes": 26651,
+      "sha256": "64e6605ee02c4edac32ece56f0c2818ebe5a6a425e0eff865837ee0d74669352"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r1-attempt1/state.json",
+      "bytes": 4293,
+      "sha256": "aaf9b765d24c14fa96c7332529dfdf959e0551be3c64fc022d0f4f9b977bca19"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r1-attempt1/stream.jsonl",
+      "bytes": 41106,
+      "sha256": "3e0607e49bc376ee3d656f2b1dfd7f45b80a9eed4c877e9416c49a596a7fc655"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r2-attempt1/preload-gate.json",
+      "bytes": 21812,
+      "sha256": "7079b45926e5c445a0e6c812cf723cb321c0b4c42263b739706baf40d48c18c6"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r2-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r2-attempt1/request-gate.json",
+      "bytes": 627,
+      "sha256": "b58dc25c3622b990582a68c6c7d4eb5f7bdce27d439842d8208b887036f3b3e2"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r2-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "b9f831636e3ed53e9052024998ffa74021a4747b8037eb6cfe85a55b96d90bcd"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r2-attempt1/result.json",
+      "bytes": 26661,
+      "sha256": "30bc13457015bd4a907e46340a7f1af39a3bc3567f932f11d30694afb621a78b"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r2-attempt1/state.json",
+      "bytes": 4296,
+      "sha256": "f24abcda3e6d0b2b8b33f76372b204f58607fe317ad74137c5b6dd81d64e3896"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r2-attempt1/stream.jsonl",
+      "bytes": 41129,
+      "sha256": "f00f87daee2fed6f7f0ae900f9a2a803c573b382f5111d3c11e627053294e402"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r3-attempt1/preload-gate.json",
+      "bytes": 20535,
+      "sha256": "bf9f0029aca12e9cbc7f04dbe73f0b276a8bbc313d691798bf4828f008848668"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r3-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r3-attempt1/request-gate.json",
+      "bytes": 625,
+      "sha256": "3ccd978b544a200c5b27fad48acc6d6dc376e2be0cd868441b3156aee81ffe18"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r3-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "b9f831636e3ed53e9052024998ffa74021a4747b8037eb6cfe85a55b96d90bcd"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r3-attempt1/result.json",
+      "bytes": 26653,
+      "sha256": "35bd34eba94bc56a46083ee26553eb8dc6a77c2cc98febe0b0e2b7ce994ccd6f"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r3-attempt1/state.json",
+      "bytes": 4292,
+      "sha256": "8e434dfd54d86bf96d36dfa9b9fc8973cc413eda3d9983bfdad5c8adaf06f592"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-r3-attempt1/stream.jsonl",
+      "bytes": 41115,
+      "sha256": "c81e9bc8f322c907669dd659a0ca7cfe3513952229c0501f2ecc5e0dcc3b5783"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-warmup-attempt1/preload-gate.json",
+      "bytes": 36659,
+      "sha256": "2cf6eeefee23531a2c4abf1ee81543380442eee533bb0110ceb6666eb92613d8"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-warmup-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-warmup-attempt1/request-gate.json",
+      "bytes": 9300,
+      "sha256": "00370fc849f11b4c6dfa3fb1bed69b17907c7018ed9bc12ab44b61bd1414c8a2"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-warmup-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "b9f831636e3ed53e9052024998ffa74021a4747b8037eb6cfe85a55b96d90bcd"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-warmup-attempt1/result.json",
+      "bytes": 27098,
+      "sha256": "44668377885213ec2d2c9d75ca1ef70701e51f6a2e3de805c3e84e1430e7f086"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-warmup-attempt1/server-props.json",
+      "bytes": 4429,
+      "sha256": "b322022cf422cdbd512eec58f080a89399780e4fd2e3cd8180332baba5ff71d7"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-warmup-attempt1/server.txt",
+      "bytes": 33319,
+      "sha256": "22b85bc89eec32768ac1bdb2550caeda976960d00bbf52c7e6424bad4c60a570"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-warmup-attempt1/state.json",
+      "bytes": 4738,
+      "sha256": "865bc5a94db3861b925273d8b36f9b0921cbba4cc2662b18e5fe6ef994528bd7"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o128-f16-warmup-attempt1/stream.jsonl",
+      "bytes": 41121,
+      "sha256": "8b9c854b7452ca589d9877239cd79826de5bba50856f624767000ae1c7f2ba7f"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r1-attempt1/preload-gate.json",
+      "bytes": 37286,
+      "sha256": "c8acc89b58e196ecde48fe43815aaf6de2e64ce83fdc158dec99f900a1a5b0da"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r1-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r1-attempt1/request-gate.json",
+      "bytes": 627,
+      "sha256": "073b2e71b3eb14e49b0a74e27624cf2b02d49bccb0b370339ab538353620e496"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r1-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "3f8209c6baaa75616247dc170451e82f4b73031a429625ca30cb429409a8af85"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r1-attempt1/result.json",
+      "bytes": 38848,
+      "sha256": "e7fc2d5936c86b42f29a793e2bd5ac394ce1f29f9425cc4c605387fc71a88b54"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r1-attempt1/state.json",
+      "bytes": 4295,
+      "sha256": "6dd8280c2387aa5a97547709d387c3bee2318bcde7a9cb036b1b285ba1725033"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r1-attempt1/stream.jsonl",
+      "bytes": 121571,
+      "sha256": "56930066d3d85453735b2c217773383ba1bcd04268147a1258451b1876e861ec"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r2-attempt1/preload-gate.json",
+      "bytes": 25488,
+      "sha256": "bce95f9fb5c5e8b80a47a2e37478c59ca32a358254325d1eb0c5c68779dbc8d4"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r2-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r2-attempt1/request-gate.json",
+      "bytes": 623,
+      "sha256": "0fe35fb4cd96019d7a603dc3a550c0b70c9ab43122ef3a10a7dc2322337f2e5c"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r2-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "3f8209c6baaa75616247dc170451e82f4b73031a429625ca30cb429409a8af85"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r2-attempt1/result.json",
+      "bytes": 38834,
+      "sha256": "a9022db264dcef4a128c2e48f9b78fb389a763d6a4826b315e611327be0c3f9d"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r2-attempt1/state.json",
+      "bytes": 4289,
+      "sha256": "d2c743152623924da5687bc8dfe02f5ef5ffa1d733a52e4fa018510bcdf2ae20"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r2-attempt1/stream.jsonl",
+      "bytes": 121578,
+      "sha256": "42224f891befe98d8cc1411eef84459e5f40fa714588fe432e3bba8d011507a5"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r3-attempt1/preload-gate.json",
+      "bytes": 37907,
+      "sha256": "57ce814e1c6fd76d1f3e399e2fc7778f9fce63643264c2d7a2bde8bd53daa1f7"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r3-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r3-attempt1/request-gate.json",
+      "bytes": 625,
+      "sha256": "70055475ce2f7628d42e7478dfd1828044854525e9323705833c4afecb00bc5e"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r3-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "3f8209c6baaa75616247dc170451e82f4b73031a429625ca30cb429409a8af85"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r3-attempt1/result.json",
+      "bytes": 38815,
+      "sha256": "eb49defcab45fc17485fbc495dbc59eccd240938fae119aa1f37a82040962759"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r3-attempt1/state.json",
+      "bytes": 4293,
+      "sha256": "ac44e13d93402dc6794b4f97bddb55a3703c6f90dab662e0c2080ea9ffd2d9e0"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-r3-attempt1/stream.jsonl",
+      "bytes": 121546,
+      "sha256": "ca424788ac25fcd91725ecc7cd052334089ade4861c83eaa2e3d00e8c90566e7"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-warmup-attempt1/preload-gate.json",
+      "bytes": 26126,
+      "sha256": "3c0e9a11be6338faf61bbd217d1be6e203366dbbf49e4ed67b3ddc3c6b160bd1"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-warmup-attempt1/prompt.json",
+      "bytes": 32685,
+      "sha256": "2f12169df58631645a8b58335bec6ed15ea5176221b87ae07415036e2e869ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-warmup-attempt1/request-gate.json",
+      "bytes": 626,
+      "sha256": "50852a86a23c0cb7087c1c1afdb1f2d8adec8744c75561c5c7423b36d71ba796"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-warmup-attempt1/request.json",
+      "bytes": 20188,
+      "sha256": "3f8209c6baaa75616247dc170451e82f4b73031a429625ca30cb429409a8af85"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-warmup-attempt1/result.json",
+      "bytes": 38860,
+      "sha256": "d08a92007f873e709441f25dc047997773e2c45353c7fd8f9b33c6965a5334b2"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-warmup-attempt1/state.json",
+      "bytes": 4329,
+      "sha256": "626f9bc8e81cf702c9f46d98286e6237565005099762cbe46c8868c906ddbebd"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i2048-o512-f16-warmup-attempt1/stream.jsonl",
+      "bytes": 121560,
+      "sha256": "6e8d05ebfd0b9b22ac730da8ac04a261dd1a918e2d64c9c40a4e43a3c20d9cad"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r1-attempt1/preload-gate.json",
+      "bytes": 28006,
+      "sha256": "86222d1cd149688df5c06fa7afbbd753a1412244d4424cb1bc392a7bfaa415ba"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r1-attempt1/prompt.json",
+      "bytes": 4352,
+      "sha256": "6c934559f7e3ac5db3e13f6ede6d9b11e813075b2927193b283617f0c6da741e"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r1-attempt1/request-gate.json",
+      "bytes": 626,
+      "sha256": "97ff9638f99395586223beb7cbaa9f645d0789d01e9b3457b4b34a3aef6361fc"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r1-attempt1/request.json",
+      "bytes": 2706,
+      "sha256": "971fd9b05c99ba82abcf90bfca1f125fd84331e5ba0d912511ff5bb195571ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r1-attempt1/result.json",
+      "bytes": 15794,
+      "sha256": "1def917ff727455067578325b396a99f3b56f22896460886b64203e794ba6bdd"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r1-attempt1/state.json",
+      "bytes": 4291,
+      "sha256": "5cf9d9e6d1d1fbc3d586da88eace26ca832a25316ecaf0e8f635209e6bc3eda8"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r1-attempt1/stream.jsonl",
+      "bytes": 30132,
+      "sha256": "2fc92b3ed16791308a7a68f41c11008a6e478cecb2dd6a21e4da35d33d250ecd"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r2-attempt1/preload-gate.json",
+      "bytes": 19904,
+      "sha256": "b78b29d9bbbe836512c3ea45b29395bae3044907add8182d7d6f2a20cfb09da8"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r2-attempt1/prompt.json",
+      "bytes": 4352,
+      "sha256": "6c934559f7e3ac5db3e13f6ede6d9b11e813075b2927193b283617f0c6da741e"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r2-attempt1/request-gate.json",
+      "bytes": 622,
+      "sha256": "3e78bf32f0a6d4654a9bfd7f53283067bcb8fe41df50ec51d6e055f4d70a7039"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r2-attempt1/request.json",
+      "bytes": 2706,
+      "sha256": "971fd9b05c99ba82abcf90bfca1f125fd84331e5ba0d912511ff5bb195571ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r2-attempt1/result.json",
+      "bytes": 15807,
+      "sha256": "5fc3c1947e04497a20f3be877fd837f29781123842758ce4d27bc2514b61a3d0"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r2-attempt1/state.json",
+      "bytes": 4285,
+      "sha256": "6d066f77f26695d3f13136e5dd068295facaf1f64ff08bba25cae249949f9bab"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r2-attempt1/stream.jsonl",
+      "bytes": 30148,
+      "sha256": "8fca570ffa986932a65169b3aeb5c288b944a7c38e9813492f9fd74263726b18"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r3-attempt1/preload-gate.json",
+      "bytes": 15561,
+      "sha256": "3d9e3023e7fe9d6f00641069019bfba4a0bda234f08df54659e56e7e788c47e0"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r3-attempt1/prompt.json",
+      "bytes": 4352,
+      "sha256": "6c934559f7e3ac5db3e13f6ede6d9b11e813075b2927193b283617f0c6da741e"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r3-attempt1/request-gate.json",
+      "bytes": 626,
+      "sha256": "d99cda9bb3576553a40df8d2129575c1b5bfc045d5d5a76c0e1737be27661a6b"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r3-attempt1/request.json",
+      "bytes": 2706,
+      "sha256": "971fd9b05c99ba82abcf90bfca1f125fd84331e5ba0d912511ff5bb195571ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r3-attempt1/result.json",
+      "bytes": 15802,
+      "sha256": "98be97b4614cbbf637957250168f474999f14a7e5c518d6b34da856d87bcccac"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r3-attempt1/state.json",
+      "bytes": 4289,
+      "sha256": "e61a8ae9145ce8f21a1728e08b8059acea45c11c349f3ab7ec694f0a8eb1154a"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-r3-attempt1/stream.jsonl",
+      "bytes": 30117,
+      "sha256": "d89451a9077fa7e3536c4b827ca946fd456ffe333900431265d55d90052f3aab"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-warmup-attempt1/preload-gate.json",
+      "bytes": 36047,
+      "sha256": "89260c3010a5f5fbe8f829ffbe89dabe8a5201eacca8d63656db818c97bb62f1"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-warmup-attempt1/prompt.json",
+      "bytes": 4352,
+      "sha256": "6c934559f7e3ac5db3e13f6ede6d9b11e813075b2927193b283617f0c6da741e"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-warmup-attempt1/request-gate.json",
+      "bytes": 629,
+      "sha256": "2e3f4ffdb4ac5fc72705ac109e11ab80296baccd4b5c184b8d62f930aa7a3680"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-warmup-attempt1/request.json",
+      "bytes": 2706,
+      "sha256": "971fd9b05c99ba82abcf90bfca1f125fd84331e5ba0d912511ff5bb195571ee3"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-warmup-attempt1/result.json",
+      "bytes": 15831,
+      "sha256": "0a60a5de76611131086c149694282fc3b3866dd411e49585c36fe13c892c2908"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-warmup-attempt1/state.json",
+      "bytes": 4334,
+      "sha256": "b522511a1bfdc5322cf5deab843c66a3e68efb16a02df84d81fe1812d569e3e7"
+    },
+    {
+      "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o128-f16-warmup-attempt1/stream.jsonl",
+      "bytes": 30150,
+      "sha256": "954b7a80b90083d221610df11e859c613208a55fd10093d23558091b38a4c5e6"
     },
     {
       "path": "results/android-20261206-controlled/runs/qwen05_q4-i256-o512-f16-r1-attempt1/preload-gate.json",
@@ -4494,8 +4924,8 @@
     },
     {
       "path": "results/android-20261206-controlled/sensors.jsonl.gz",
-      "bytes": 5198174,
-      "sha256": "163f9579cec371f6ef08d008e64a6ee99bae09c13e2723bea05611dd31c6269c"
+      "bytes": 5730671,
+      "sha256": "ec867322efddfe158bfc9001cbc0ad736bf3507567adb9087d63084228ecf0a0"
     },
     {
       "path": "results/android-20261206-controlled/study.json",
@@ -4504,8 +4934,8 @@
     },
     {
       "path": "results/android-20261206-controlled/summary.jsonl",
-      "bytes": 2041300,
-      "sha256": "d296bbd4d11c06b17030b4bd5662dffbf7b67936465a2259867837a1a2f6f879"
+      "bytes": 2328568,
+      "sha256": "322d9455cb689bdef857ea08ebedf46a4113cc8513ac1024a7bf78e46a518874"
     },
     {
       "path": "results/android-20261206-pilot-dotprod/audit/analysis.txt",

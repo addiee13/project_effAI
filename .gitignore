@@ -81,6 +81,10 @@ deliverables/validation/video-review/
 
 # Transient study and local analysis caches.
 results/study.lock
+results/android-study.lock
+nohup.out
+# Raw >100 MB live sensor log is archived losslessly as sensors.jsonl.gz for GitHub (<100 MB limit).
+results/android-20261206-controlled/sensors.jsonl
 **/__pycache__/
 **/.systemcache/
 

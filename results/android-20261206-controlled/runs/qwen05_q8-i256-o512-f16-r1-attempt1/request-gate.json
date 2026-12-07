@@ -1,0 +1,23 @@
+[
+  {
+    "at": "2026-12-07T13:04:59.227845+00:00",
+    "wait_seconds": 0.008435499970801175,
+    "coverage_seconds": 60.20176095794886,
+    "samples": 31,
+    "mean_celsius": 31.630193548387098,
+    "min_celsius": 31.198,
+    "max_celsius": 31.98,
+    "idle_baseline_celsius": 32.82032258064516,
+    "system_cpu_active_ratio_mean": 0.03584619333726525,
+    "fresh": true,
+    "thermal_nominal": true,
+    "stable": true,
+    "cool": true,
+    "quiet": true,
+    "repeat_gap_satisfied": true,
+    "battery_percent": 46,
+    "minimum_battery_percent": 14,
+    "strict_stabilization_required": true,
+    "accepted": true
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "run_id": "pilot-largest-1-attempt1",
+  "task": {
+    "model_id": "qwen15_q8",
+    "input_tokens": 2048,
+    "output_tokens": 512,
+    "cache_type": "f16",
+    "id": "pilot-largest-1",
+    "phase": "pilot",
+    "repetition": 1
+  },
+  "status": "failed",
+  "created_at": "2026-12-07T09:00:16.939399+00:00",
+  "device": "realme-RMX3930",
+  "transport": "USB ADB forward; host SSE arrival proxies",
+  "sensor_log": "sensors.jsonl",
+  "energy_joules": null,
+  "energy_reason": "No validated device-energy counter; charging; sysfs permission denied",
+  "model": {
+    "id": "qwen15_q8",
+    "checkpoint": "Qwen/Qwen2.5-1.5B-Instruct",
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "filename": "qwen2.5-1.5b-instruct-q8_0.gguf",
+    "bytes": 1894532128,
+    "sha256": "d7efb072e7724d25048a4fda0a3e10b04bdef5d06b1403a1c93bd9f1240a63c8",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q8_0.gguf"
+  },
+  "error": {
+    "type": "RuntimeError",
+    "message": "strict thermal/idle/battery gate timeout; see /Users/maheanarafseam/Desktop/project_effAI/results/android-20261206-pilot-dotprod/runs/pilot-largest-1-attempt1/preload-gate.json"
+  },
+  "finished_at": "2026-12-07T09:30:17.855976+00:00",
+  "process_memory_after": "",
+  "request_sensor_sample_count": 0,
+  "sampled_peak_rss_kib": null,
+  "peak_soc_temperature_celsius": null,
+  "mean_process_cpu_percent_one_core_100": null,
+  "thermal_statuses": [],
+  "minimum_mem_available_kib": null
+}

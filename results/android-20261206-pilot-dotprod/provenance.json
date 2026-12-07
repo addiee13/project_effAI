@@ -1,0 +1,42 @@
+{
+  "harness_sha256": "82b7c61760fa05077cad573c3d4983385343270af17172ada214762550ea9fec",
+  "core_harness_sha256": "fd49a0f755c968a53405318cb393956516811a5c1bb773366f13bc5ef80973d7",
+  "study_sha256": "0209c45ad4c9af9110cc2f6ce6035102d510ee9b33857bf8b84f5a4b84515c6c",
+  "models_sha256": "2e1c7e12dd08021419227363b6ad4a628f988087792a6b0592c5562d4d8dcdee",
+  "corpus_sha256": "b6b5c2d0f8f40d78442999995e5e5dad7dd241c375c586878e5fd35976389906",
+  "binary_sha256": "c80a55ba73c0ef7154e7a53af3979052b144d7c2295ab4ca3884a678b66d4efa",
+  "runtime_commit": "79967ec596c0dacfd2251b085a57e79df292b1cc",
+  "device_model_checksums": {
+    "qwen2.5-0.5b-instruct-q4_k_m.gguf": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "qwen2.5-0.5b-instruct-q8_0.gguf": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+    "qwen2.5-1.5b-instruct-q4_k_m.gguf": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "qwen2.5-1.5b-instruct-q8_0.gguf": "d7efb072e7724d25048a4fda0a3e10b04bdef5d06b1403a1c93bd9f1240a63c8"
+  },
+  "adaptation": {
+    "platform": "Android",
+    "stage": "pilot",
+    "temperature_sensor": "current HAL soc-thmzone type0; SoC proxy, not core junction guarantee",
+    "transport": "USB ADB forward",
+    "monitor_interval_seconds": 2,
+    "thermal_window_seconds": 60,
+    "thermal_range_max_celsius": 1,
+    "above_idle_max_celsius": 2,
+    "thermal_gate_policy": "strict gates before requests (except instrumentation smoke)",
+    "idle_mean_system_cpu_active_ratio_max": 0.35,
+    "idle_power_rule": "unavailable on Android; not asserted",
+    "minimum_repeat_gap_seconds": 120,
+    "minimum_battery_percent": 14,
+    "energy": "unavailable; charging; no trustworthy counters or external meter",
+    "screen": "off during experiment; USB charging; ADB transport recorded; ambient unknown",
+    "cpu_policy": "stock DVFS governor, no affinity or frequency locks, 4 runtime threads, CPU only",
+    "strict_stabilization_required": true,
+    "scope": "strict repeated Android experiment",
+    "operator_stop_policy": {
+      "thermal_status_min": 3,
+      "soc_temperature_celsius_min": 90,
+      "battery_temperature_celsius_min": 45,
+      "battery_percent_max_for_stop": 3,
+      "meaning": "conservative operator abort thresholds; not manufacturer-rated limits; stock thermal management remains enabled"
+    }
+  }
+}

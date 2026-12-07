@@ -41,3 +41,12 @@ python3 scripts/run_study.py --session mac-YYYYMMDD-presentation-v1 \
 ```
 
 The script freezes configuration, plan, harness, runtime binary, model manifest, corpus, and checksums in the session directory. Do not edit those inputs while resuming a session. For the controlled repeated study, use `configs/study.json` in a new session only after the largest pilot and validated monitoring on both devices. Preserve interrupted and failed run directories; a corrected protocol requires a new session ID.
+
+## Controlled Android repeated study — 2026-12-07
+
+The full controlled Android protocol specified in `configs/study.json` is executed in `android-20261206-pilot-dotprod` (`--stage pilot`) and `android-20261206-controlled` (`--stage full`) over USB ADB (`--target USB`) with the pinned `llama-server-cpu-c80a55ba` (`armv8.2-a+dotprod+fp16`) runtime:
+
+- **Pre-study pilot gate:** Both largest-condition repeats (`qwen15_q8`, 2,048 input / 512 output, F16 KV) completed with `status == "ok"` before `--stage full` launched, establishing the fixed pre-study idle baseline of **32.8203°C** (`soc-thmzone`).
+- **Strict stabilization and repeat spacing:** Every measured request requires a fresh 60-second sensor window (`~30` samples at 2 s cadence) with `Thermal Status == 0`, SoC temperature range `<= 1.0°C`, SoC mean `<= 34.8203°C` (`idle + 2.0°C`), mean system CPU active ratio `<= 0.35`, battery `>= 14%`, and `>= 120 s` elapsed since the end of any prior request (including auxiliary warm-ups) for the same configuration.
+- **Matrix structure:** 6 paired monitor-overhead runs, 24 randomized main configuration blocks × (1 warm-up + 3 measured repeats = 72 measured main runs), and 4 `q8_0` KV-cache substudy runs (1 warm-up + 3 measured repeats on `qwen15_q4` at 2,048/128).
+- **Analysis and non-pooling rules:** `analysis/analyze_android.py` independently audits token counts, prompt/request round-trip identity, cache-disabled/limit-stop invariants, rate denominators, ≥ 120 s repeat spacing, and recomputed 60-second thermal windows from `sensors.jsonl` / `sensors.jsonl.gz`, reporting per-configuration means and sample standard deviations (`n=3`). Do not pool controlled observations with exploratory `n=1` sessions (`android-20261115-presentation-usb`, `mac-20261113-presentation-v2`) or generic ARMv8-a builds, and do not claim Android inference energy or J/token.

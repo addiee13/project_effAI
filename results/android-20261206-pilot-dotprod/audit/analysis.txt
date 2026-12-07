@@ -1,0 +1,29 @@
+{
+  "session": "android-20261206-pilot-dotprod",
+  "planned_tasks": 2,
+  "validated_tasks": 2,
+  "validated_main_observations": 0,
+  "scope": "strict repeated Android experiment",
+  "aggregation": "means and sample SD across available valid repeats; coverage audited",
+  "unique_main_configurations": 0,
+  "configurations_with_three_observations": 0,
+  "expected_main_configurations": 0,
+  "expected_main_observations": 0,
+  "adopted_full_matrix_configurations": 24,
+  "adopted_full_matrix_observations": 72,
+  "missing_tasks": [],
+  "invalid_or_failed_records": [
+    {
+      "record": "results/android-20261206-pilot-dotprod/runs/pilot-largest-1-attempt1/result.json",
+      "errors": [
+        "status_failed"
+      ]
+    }
+  ],
+  "minimum_repeat_gap_seconds": null,
+  "energy_status": "unavailable: no validated meter/counter; charging",
+  "latency_boundary": "host-side SSE arrival over USB ADB forward; not internal TTFT/ITL",
+  "temperature_boundary": "current HAL soc-thmzone type0 SoC proxy; sensor calibration/freshness not independently verified",
+  "device": "realme RMX3930/T612, Android14/API34, 5.63GiB OS-visible RAM; user identifies as C61",
+  "comparability": "Mac main matrix is exploratory n=1 without strict stabilization; do not pool devices or claim a controlled study"
+}

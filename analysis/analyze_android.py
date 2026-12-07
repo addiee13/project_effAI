@@ -4,6 +4,7 @@ import argparse
 import collections
 import csv
 import datetime as dt
+import gzip
 import json
 import math
 from pathlib import Path
@@ -58,7 +59,11 @@ def main():
     transport=provenance['adaptation'].get('transport','wireless ADB forward')
     required_gap=provenance['adaptation'].get('minimum_repeat_gap_seconds',120)
     planned={t['id']:t for t in plan};models={m['id']:m for m in json.loads((s/'models.json').read_text())}
-    samples=[json.loads(x) for x in (s/'sensors.jsonl').read_text().splitlines()]
+    sensor_lines=(s/'sensors.jsonl').read_text().splitlines() if (s/'sensors.jsonl').exists() else gzip.open(s/'sensors.jsonl.gz','rt',encoding='utf-8').read().splitlines()
+    samples=[]
+    for x in sensor_lines:
+        try:samples.append(json.loads(x))
+        except json.JSONDecodeError:pass
     all_records=[json.loads(p.read_text()) for p in (s/'runs').glob('*/result.json')]
     gap_errors=set();repeat_gaps=[]
     for r in all_records:

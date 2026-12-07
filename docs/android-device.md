@@ -46,3 +46,17 @@ Audited machine-readable results and plots: [Android summary and files](../analy
 ## Runtime startup
 
 Launch from `/data/local/tmp/effai`; backend discovery from Android shell's root working directory failed on inaccessible `/init`. Use explicit `GGML_NATIVE=OFF` and the verified target CPU architecture. The historical NDK identified itself as r27-beta1; retained CMake/build logs identify compile options. Power counters, quality evaluation, and function/operator attribution have not been validated as study outcomes.
+
+## Controlled repeated pilot and full matrix — 2026-12-07
+
+To satisfy the full repeated Android protocol without modifying stock DVFS governors (`uscfreq`), security permissions, or thermal gates, two dedicated USB ADB (`-d`) sessions were executed using the pinned `armv8.2-a+dotprod+fp16` binary `llama-server-cpu-c80a55ba` (SHA-256 `c80a55ba73c0ef7154e7a53af3979052b144d7c2295ab4ca3884a678b66d4efa`) and verified model weights:
+
+1. **Controlled pilot (`results/android-20261206-pilot-dotprod/`, [audit summary](../analysis/android-20261206-pilot-dotprod/SUMMARY.md)):**
+   - Established a fresh strict 60-second screen-off idle baseline of **32.8203°C** (`soc-thmzone`, range ≤ 1.0°C, mean system CPU active ratio 0.038 ≤ 0.35, `Thermal Status: 0`, USB charging ≥ 14%).
+   - Completed both largest-condition pilot repetitions (`Qwen2.5-1.5B Q8_0`, 2,048 input / 512 output tokens, F16 KV, 3,072 context) with `status == "ok"`: `pilot-largest-0` (485.29 s wall, 2.742 tokens/s decode, 1,954 MiB sampled peak RSS) and `pilot-largest-1` (464.73 s wall, 3.059 tokens/s decode, 1,954 MiB sampled peak RSS). During cooldown before `pilot-largest-1-attempt1`, an overnight OS maintenance reboot (`sys.boot.reason=reboot,coldnt` at 04:06 EST / 09:06 UTC) temporarily placed USB ADB in `unauthorized` state; `attempt1` timed out at 1,800 s and is preserved as raw evidence, after which `pilot-largest-1-attempt2` resumed idempotently against the frozen 32.8203°C baseline.
+2. **Controlled repeated matrix (`results/android-20261206-controlled/`, [audit summary](../analysis/android-20261206-controlled/SUMMARY.md)):**
+   - Executes `--stage full` against `--pilot-session android-20261206-pilot-dotprod`, inheriting the fixed **32.8203°C** idle reference without post-load baseline resets.
+   - Covers 106 planned tasks from `configs/study.json`: 6 paired sampler-overhead runs (`qwen05_q4`, 256/128), 24 randomized main F16 configuration blocks × (1 same-process warm-up + 3 measured repeats = 72 measured main observations + 24 warm-ups), and 4 `q8_0` KV-cache substudy runs (`qwen15_q4`, 2,048/128: 1 warm-up + 3 measured repeats).
+   - Enforces the strict 60-second thermal stabilization gate (range ≤ 1.0°C, mean ≤ 34.8203°C = idle + 2.0°C, `Thermal Status == 0`, mean system CPU active ratio ≤ 0.35) and ≥ 120 s minimum repeat gap before every measured request, independently recomputed in `analysis/analyze_android.py`.
+   - Raw 2-second telemetry is archived losslessly as `results/android-20261206-controlled/sensors.jsonl.gz` to stay within GitHub's 100 MB file limit; `analysis/analyze_android.py` reads either `sensors.jsonl` or `sensors.jsonl.gz` transparently.
+   - **Boundaries:** Do not pool these controlled `n=3` observations with generic ARMv8-a builds or earlier `n=1` exploratory runs (`android-20261115-presentation-usb`, `mac-20261113-presentation-v2`). Android inference energy (J and J/token) remains unavailable under USB charging without an external hardware power meter.

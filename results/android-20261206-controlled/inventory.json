@@ -1,0 +1,68 @@
+{
+  "captured_at": "2026-12-07T08:35:02.337864+00:00",
+  "privacy_note": "Device serials, network identifiers, and personal app/process inventories intentionally excluded per docs/android-device.md",
+  "transport": "USB ADB (-d)",
+  "device": {
+    "manufacturer": "realme",
+    "model": "RMX3930",
+    "device_code": "RE6054",
+    "soc_model": "T612",
+    "android_release": "14",
+    "android_sdk": 34,
+    "abi": "arm64-v8a",
+    "abilist": "arm64-v8a,armeabi-v7a,armeabi",
+    "online_cpus": "0-7",
+    "cpu0_governor": "uscfreq"
+  },
+  "memory_snapshot_kib": {
+    "MemTotal": 5905952,
+    "MemFree": 240244,
+    "MemAvailable": 3253988,
+    "Buffers": 2952,
+    "Cached": 3139868,
+    "SwapTotal": 3661820,
+    "SwapFree": 2009328
+  },
+  "battery_snapshot": {
+    "AC powered": "false",
+    "USB powered": "true",
+    "Wireless powered": "false",
+    "status": "2",
+    "health": "2",
+    "level": "43",
+    "scale": "100",
+    "temperature": "318"
+  },
+  "runtime": {
+    "remote_dir": "/data/local/tmp/effai",
+    "binary": "llama-server-cpu-c80a55ba",
+    "expected_binary_sha256": "c80a55ba73c0ef7154e7a53af3979052b144d7c2295ab4ca3884a678b66d4efa",
+    "commit": "79967ec596c0dacfd2251b085a57e79df292b1cc"
+  },
+  "expected_models": [
+    {
+      "id": "qwen05_q4",
+      "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "bytes": 491400032,
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+    },
+    {
+      "id": "qwen05_q8",
+      "filename": "qwen2.5-0.5b-instruct-q8_0.gguf",
+      "bytes": 675710816,
+      "sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e"
+    },
+    {
+      "id": "qwen15_q4",
+      "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "bytes": 1117320736,
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+    },
+    {
+      "id": "qwen15_q8",
+      "filename": "qwen2.5-1.5b-instruct-q8_0.gguf",
+      "bytes": 1894532128,
+      "sha256": "d7efb072e7724d25048a4fda0a3e10b04bdef5d06b1403a1c93bd9f1240a63c8"
+    }
+  ]
+}

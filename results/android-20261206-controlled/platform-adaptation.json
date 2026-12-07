@@ -1,0 +1,33 @@
+{
+  "platform": "Android",
+  "stage": "full",
+  "temperature_sensor": "current HAL soc-thmzone type0; SoC proxy, not core junction guarantee",
+  "transport": "USB ADB forward",
+  "monitor_interval_seconds": 2,
+  "thermal_window_seconds": 60,
+  "thermal_range_max_celsius": 1,
+  "above_idle_max_celsius": 2,
+  "thermal_gate_policy": "strict gates before requests (except instrumentation smoke)",
+  "idle_mean_system_cpu_active_ratio_max": 0.35,
+  "idle_power_rule": "unavailable on Android; not asserted",
+  "minimum_repeat_gap_seconds": 120,
+  "minimum_battery_percent": 14,
+  "energy": "unavailable; charging; no trustworthy counters or external meter",
+  "screen": "off during experiment; USB charging; ADB transport recorded; ambient unknown",
+  "cpu_policy": "stock DVFS governor, no affinity or frequency locks, 4 runtime threads, CPU only",
+  "strict_stabilization_required": true,
+  "scope": "strict repeated Android experiment",
+  "operator_stop_policy": {
+    "thermal_status_min": 3,
+    "soc_temperature_celsius_min": 90,
+    "battery_temperature_celsius_min": 45,
+    "battery_percent_max_for_stop": 3,
+    "meaning": "conservative operator abort thresholds; not manufacturer-rated limits; stock thermal management remains enabled"
+  },
+  "idle_reference": {
+    "session": "android-20261206-pilot-dotprod",
+    "source_baseline_sha256": "862fac9eb6a6775de3e2d42656f9c6e212075642aff2f92dc67785426e160604",
+    "celsius": 32.82032258064516,
+    "reason": "fixed previously validated idle reference; no warmer baseline reset after inference"
+  }
+}

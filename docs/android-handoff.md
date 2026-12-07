@@ -52,4 +52,23 @@ python3 analysis/compare_devices.py --android-session android-NEW-presentation
 
 The final command compares against the saved Mac session by default; add `--mac-session mac-NEW-presentation` after analyzing your own matching Mac run. Exploratory runs use bounded thermal observations, one warm-up per loaded model block, one observation per configuration, and no SD or stabilization claim. Keep the screen off and record charging, ambient conditions, background load, available sensors, and all failures. Android inference energy remains unavailable without independently validated measurement.
 
-For the separate controlled protocol, `--stage full --pilot-session android-NEW-pilot` requires two successful largest-condition pilot records and matching provenance, and retains strict gates and repeat spacing. This is future work, not the published experiment. The raw frozen session sources preserve historical execution; current entry points are under `scripts/`. Never overwrite the published sessions when reproducing measurements.
+For the separate controlled protocol, `--stage full --pilot-session android-NEW-pilot` requires two successful largest-condition pilot records and matching provenance, and retains strict gates and repeat spacing. The raw frozen session sources preserve historical execution; current entry points are under `scripts/`. Never overwrite the published sessions when reproducing measurements.
+
+## Run the full controlled repeated matrix (`n=3`)
+
+```sh
+python3 scripts/run_android_study.py --target USB \
+  --session android-20261206-pilot-dotprod --stage pilot \
+  --minimum-battery 14 --binary llama-server-cpu-c80a55ba
+
+python3 scripts/run_android_study.py --target USB \
+  --session android-20261206-controlled --stage full \
+  --minimum-battery 14 --pilot-session android-20261206-pilot-dotprod \
+  --binary llama-server-cpu-c80a55ba
+
+python3 analysis/analyze_android.py --session android-20261206-pilot-dotprod
+python3 analysis/analyze_android.py --session android-20261206-controlled
+python3 scripts/verify_evidence.py
+```
+
+For GitHub storage (<100 MB single-file limit), the multi-hour 2-second sensor log in `results/android-20261206-controlled/` is archived losslessly as `sensors.jsonl.gz`; `analysis/analyze_android.py` reads `sensors.jsonl` or `sensors.jsonl.gz` automatically.

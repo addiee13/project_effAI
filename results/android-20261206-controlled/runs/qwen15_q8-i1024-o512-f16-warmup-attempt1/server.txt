@@ -257,3 +257,51 @@ slot update_slots: id  0 | task 514 | prompt processing progress, n_past = 512, 
 slot update_slots: id  0 | task 514 | n_past = 512, memory_seq_rm [512, end)
 slot update_slots: id  0 | task 514 | prompt processing progress, n_past = 1024, n_tokens = 512, progress = 1.000000
 slot update_slots: id  0 | task 514 | prompt done, n_past = 1024, n_tokens = 512
+slot print_timing: id  0 | task 514 | 
+prompt eval time =  129704.78 ms /  1024 tokens (  126.66 ms per token,     7.89 tokens per second)
+       eval time =  140296.39 ms /   512 tokens (  274.02 ms per token,     3.65 tokens per second)
+      total time =  270001.18 ms /  1536 tokens
+slot      release: id  0 | task 514 | stop processing: n_past = 1535, truncated = 0
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+srv  log_server_r: request: POST /detokenize 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 1.000 (> 0.100 thold), f_keep = 0.667
+slot launch_slot_: id  0 | task 1028 | processing task
+slot update_slots: id  0 | task 1028 | new prompt, n_ctx_slot = 3072, n_keep = 0, n_prompt_tokens = 1024
+slot update_slots: id  0 | task 1028 | n_past = 0, memory_seq_rm [0, end)
+slot update_slots: id  0 | task 1028 | prompt processing progress, n_past = 512, n_tokens = 512, progress = 0.500000
+slot update_slots: id  0 | task 1028 | n_past = 512, memory_seq_rm [512, end)
+slot update_slots: id  0 | task 1028 | prompt processing progress, n_past = 1024, n_tokens = 512, progress = 1.000000
+slot update_slots: id  0 | task 1028 | prompt done, n_past = 1024, n_tokens = 512
+slot print_timing: id  0 | task 1028 | 
+prompt eval time =  129790.60 ms /  1024 tokens (  126.75 ms per token,     7.89 tokens per second)
+       eval time =  140065.52 ms /   512 tokens (  273.57 ms per token,     3.66 tokens per second)
+      total time =  269856.11 ms /  1536 tokens
+slot      release: id  0 | task 1028 | stop processing: n_past = 1535, truncated = 0
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /apply-template 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+srv  log_server_r: request: POST /detokenize 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 1.000 (> 0.100 thold), f_keep = 0.667
+slot launch_slot_: id  0 | task 1542 | processing task
+slot update_slots: id  0 | task 1542 | new prompt, n_ctx_slot = 3072, n_keep = 0, n_prompt_tokens = 1024
+slot update_slots: id  0 | task 1542 | n_past = 0, memory_seq_rm [0, end)
+slot update_slots: id  0 | task 1542 | prompt processing progress, n_past = 512, n_tokens = 512, progress = 0.500000
+slot update_slots: id  0 | task 1542 | n_past = 512, memory_seq_rm [512, end)
+slot update_slots: id  0 | task 1542 | prompt processing progress, n_past = 1024, n_tokens = 512, progress = 1.000000
+slot update_slots: id  0 | task 1542 | prompt done, n_past = 1024, n_tokens = 512
+slot print_timing: id  0 | task 1542 | 
+prompt eval time =  129498.41 ms /  1024 tokens (  126.46 ms per token,     7.91 tokens per second)
+       eval time =  140362.83 ms /   512 tokens (  274.15 ms per token,     3.65 tokens per second)
+      total time =  269861.24 ms /  1536 tokens
+slot      release: id  0 | task 1542 | stop processing: n_past = 1535, truncated = 0
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv    operator(): operator(): cleaning up before exit...

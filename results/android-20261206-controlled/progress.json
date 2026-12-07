@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-07T17:40:40.573840+00:00",
+  "at": "2026-12-07T19:17:40.898425+00:00",
   "planned": 106,
-  "last_index": 66,
-  "last_id": "qwen15_q8-i1024-o512-f16-warmup",
+  "last_index": 79,
+  "last_id": "qwen15_q4-i1024-o128-f16-r1",
   "last_status": "ok",
   "pid": 96765
 }

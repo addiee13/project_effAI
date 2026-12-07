@@ -1,6 +1,6 @@
 # Controlled Android Repeated Study (`n=3`): Resolving the Presentation `0.5B` Q4 vs. Q8 Anomaly
 
-**Coverage status (`android-20261206-controlled`):** `45/72` validated main runs across `15/24` complete `n=3` configurations (`0` failed/invalid records; fixed pre-study idle baseline `32.8203 °C`; minimum observed repeat gap `121.1 s` ≥ `120 s`).
+**Coverage status (`android-20261206-controlled`):** `54/72` validated main runs across `18/24` complete `n=3` configurations (`0` failed/invalid records; fixed pre-study idle baseline `32.8203 °C`; minimum observed repeat gap `121.1 s` ≥ `120 s`).
 
 *(Methodological boundary: Controlled `n=3` runs use `llama-server-cpu-c80a55ba` [`armv8.2-a+dotprod+fp16`] over USB ADB and must NOT be pooled with exploratory `n=1` runs or generic ARMv8-a builds. Android energy / J-per-token remains unavailable under USB charging.)*
 
@@ -40,7 +40,7 @@ The controlled `--stage full` protocol eliminated both exploratory limitations:
 | 0.5B `256/128` | `Q8_0` | 77.6°C / 1806 MHz | 11.336 tok/s | 30.9 → 61.9°C | 1820.0 MHz (n=3) | 31.10 ± 0.01 | **11.443 ± 0.083** | 734.1 |
 | 0.5B `256/512` | `Q4_K_M` | 85.6°C / 1803 MHz | 10.388 tok/s | 32.2 → 69.1°C | 1812.0 MHz (n=3) | 26.67 ± 0.06 | **10.282 ± 0.066** | 568.4 |
 | 0.5B `256/512` | `Q8_0` | 78.9°C / 1764 MHz | 10.701 tok/s | 31.4 → 65.6°C | 1811.2 MHz (n=3) | 31.18 ± 0.14 | **10.772 ± 0.059** | 743.0 |
-| 0.5B `1024/128` | `Q4_K_M` | 86.9°C / 1728 MHz | 9.096 tok/s | *pending* | *pending* | *pending* | *pending* | *pending* |
+| 0.5B `1024/128` | `Q4_K_M` | 86.9°C / 1728 MHz | 9.096 tok/s | 33.7 → 75.9°C | 1807.9 MHz (n=3) | 23.18 ± 0.03 | **9.197 ± 0.117** | 558.4 |
 | 0.5B `1024/128` | `Q8_0` | 79.2°C / 1794 MHz | 9.439 tok/s | 32.6 → 67.7°C | 1818.3 MHz (n=3) | 26.55 ± 0.04 | **9.458 ± 0.071** | 734.2 |
 | 0.5B `1024/512` | `Q4_K_M` | 85.6°C / 1804 MHz | 8.849 tok/s | 31.5 → 72.7°C | 1813.6 MHz (n=3) | 23.18 ± 0.02 | **8.825 ± 0.034** | 472.9 |
 | 0.5B `1024/512` | `Q8_0` | 80.0°C / 1798 MHz | 9.019 tok/s | 33.6 → 69.6°C | 1805.6 MHz (n=3) | 26.45 ± 0.07 | **8.985 ± 0.089** | 584.2 |
@@ -55,8 +55,8 @@ The controlled `--stage full` protocol eliminated both exploratory limitations:
 | 1.5B `1024/128` | `Q4_K_M` | 86.4°C / 1622 MHz | 4.649 tok/s | *pending* | *pending* | *pending* | *pending* | *pending* |
 | 1.5B `1024/128` | `Q8_0` | 79.2°C / 1799 MHz | 3.730 tok/s | 32.6 → 72.2°C | 1810.9 MHz (n=3) | 7.93 ± 0.00 | **3.847 ± 0.014** | 1727.8 |
 | 1.5B `1024/512` | `Q4_K_M` | 86.7°C / 1659 MHz | 4.419 tok/s | 34.5 → 84.6°C | 1799.3 MHz (n=3) | 8.92 ± 0.01 | **4.422 ± 0.035** | 1123.7 |
-| 1.5B `1024/512` | `Q8_0` | 77.9°C / 1797 MHz | 3.622 tok/s | *pending* | *pending* | *pending* | *pending* | *pending* |
-| 1.5B `2048/128` | `Q4_K_M` | 85.4°C / 1662 MHz | 3.741 tok/s | *pending* | *pending* | *pending* | *pending* | *pending* |
+| 1.5B `1024/512` | `Q8_0` | 77.9°C / 1797 MHz | 3.622 tok/s | 34.2 → 76.3°C | 1802.9 MHz (n=3) | 7.90 ± 0.01 | **3.651 ± 0.004** | 1951.6 |
+| 1.5B `2048/128` | `Q4_K_M` | 85.4°C / 1662 MHz | 3.741 tok/s | 34.5 → 83.4°C | 1781.7 MHz (n=3) | 7.58 ± 0.09 | **3.774 ± 0.004** | 1115.1 |
 | 1.5B `2048/128` | `Q8_0` | 78.2°C / 1798 MHz | 3.128 tok/s | *pending* | *pending* | *pending* | *pending* | *pending* |
 | 1.5B `2048/512` | `Q4_K_M` | 86.7°C / 1621 MHz | 3.583 tok/s | 33.8 → 81.6°C | 1802.3 MHz (n=3) | 7.63 ± 0.02 | **3.659 ± 0.009** | 1211.0 |
 | 1.5B `2048/512` | `Q8_0` | 80.0°C / 1796 MHz | 2.993 tok/s | 34.5 → 76.9°C | 1800.0 MHz (n=3) | 6.89 ± 0.07 | **3.043 ± 0.006** | 1744.9 |
@@ -67,3 +67,9 @@ The controlled `--stage full` protocol eliminated both exploratory limitations:
 
 - **Monitor enabled (`n=3`):** decode `10.936 ± 0.089 tok/s`, request wall `21.35 ± 0.13 s`
 - **Monitor paused (`n=3`):** decode `10.744 ± 0.136 tok/s`, request wall `22.23 ± 1.11 s` (**relative decode difference `+1.79%`** — negligible 0.5 Hz ADB probe impact).
+
+---
+
+## 4. Long-Context KV-Cache Substudy (`qwen15_q4`, `2048/128`, `f16` vs. `q8_0` KV)
+
+- **KV `f16` (`n=3`):** prefill `7.58 ± 0.09 tok/s`, decode `3.774 ± 0.004 tok/s`, sampled peak RSS `1115.1 MiB`.

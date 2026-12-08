@@ -1,0 +1,50 @@
+[
+  {
+    "model_id": "qwen05_q4",
+    "checkpoint": "Qwen/Qwen2.5-0.5B-Instruct",
+    "quant": "Q4_K_M",
+    "chunks": 100,
+    "ctx_size": 512,
+    "tokens_evaluated": 51200,
+    "ppl": 16.2989,
+    "ppl_err": 0.29614,
+    "elapsed_seconds": null,
+    "log_file": "results/mac-20261206-perplexity-v1/qwen05_q4.txt"
+  },
+  {
+    "model_id": "qwen05_q8",
+    "checkpoint": "Qwen/Qwen2.5-0.5B-Instruct",
+    "quant": "Q8_0",
+    "chunks": 100,
+    "ctx_size": 512,
+    "tokens_evaluated": 51200,
+    "ppl": 15.8177,
+    "ppl_err": 0.28682,
+    "elapsed_seconds": 113.23075958300615,
+    "log_file": "results/mac-20261206-perplexity-v1/qwen05_q8.txt"
+  },
+  {
+    "model_id": "qwen15_q4",
+    "checkpoint": "Qwen/Qwen2.5-1.5B-Instruct",
+    "quant": "Q4_K_M",
+    "chunks": 100,
+    "ctx_size": 512,
+    "tokens_evaluated": 51200,
+    "ppl": 10.7529,
+    "ppl_err": 0.17952,
+    "elapsed_seconds": 360.480243375001,
+    "log_file": "results/mac-20261206-perplexity-v1/qwen15_q4.txt"
+  },
+  {
+    "model_id": "qwen15_q8",
+    "checkpoint": "Qwen/Qwen2.5-1.5B-Instruct",
+    "quant": "Q8_0",
+    "chunks": 100,
+    "ctx_size": 512,
+    "tokens_evaluated": 51200,
+    "ppl": 10.3232,
+    "ppl_err": 0.17138,
+    "elapsed_seconds": 351.65178937499877,
+    "log_file": "results/mac-20261206-perplexity-v1/qwen15_q8.txt"
+  }
+]

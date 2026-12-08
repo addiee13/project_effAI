@@ -1,0 +1,67 @@
+{
+  "cooling_satisfied": true,
+  "wait_seconds": 18.032488957996975,
+  "final_cpu_temp_c": 41.1350212097168,
+  "history": [
+    {
+      "elapsed_seconds": 0.0,
+      "cpu_temp_c": 58.82,
+      "cpu_power_w": 17.09,
+      "cpu_active_ratio": 0.5985
+    },
+    {
+      "elapsed_seconds": 2.01,
+      "cpu_temp_c": 48.62,
+      "cpu_power_w": 0.12,
+      "cpu_active_ratio": 0.0794
+    },
+    {
+      "elapsed_seconds": 4.01,
+      "cpu_temp_c": 48.87,
+      "cpu_power_w": 3.16,
+      "cpu_active_ratio": 0.1759
+    },
+    {
+      "elapsed_seconds": 6.01,
+      "cpu_temp_c": 42.22,
+      "cpu_power_w": 0.11,
+      "cpu_active_ratio": 0.0698
+    },
+    {
+      "elapsed_seconds": 8.01,
+      "cpu_temp_c": 46.72,
+      "cpu_power_w": 3.21,
+      "cpu_active_ratio": 0.1631
+    },
+    {
+      "elapsed_seconds": 10.01,
+      "cpu_temp_c": 42.01,
+      "cpu_power_w": 0.14,
+      "cpu_active_ratio": 0.0775
+    },
+    {
+      "elapsed_seconds": 12.02,
+      "cpu_temp_c": 40.53,
+      "cpu_power_w": 1.27,
+      "cpu_active_ratio": 0.1363
+    },
+    {
+      "elapsed_seconds": 14.02,
+      "cpu_temp_c": 42.15,
+      "cpu_power_w": 0.15,
+      "cpu_active_ratio": 0.0772
+    },
+    {
+      "elapsed_seconds": 16.03,
+      "cpu_temp_c": 46.4,
+      "cpu_power_w": 3.13,
+      "cpu_active_ratio": 0.1609
+    },
+    {
+      "elapsed_seconds": 18.03,
+      "cpu_temp_c": 41.14,
+      "cpu_power_w": 0.11,
+      "cpu_active_ratio": 0.073
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "measured_at": "2026-11-13T09:33:31.617962+00:00",
+  "sample_count": 20,
+  "idle_cpu_temp_mean_c": 36.4478816986084,
+  "idle_cpu_temp_min_c": 35.60008239746094,
+  "idle_cpu_temp_max_c": 42.11408996582031,
+  "idle_cpu_power_mean_w": 0.30142178274691106
+}

@@ -1,68 +1,76 @@
-# Efficiency profiling of small language models on edge hardware
+# Efficiency Profiling of Small Language Models on Edge Hardware
 
-**Adam Dalwai, Mahean Seam, and Vrushti Patel**
+**Team:** Vrushti Patel, Adam Dalwai, Mahean Seam  
+**Repository:** https://github.com/addiee13/project_effAI
 
-CPU inference measurements of Qwen2.5-0.5B/1.5B Instruct on an Apple M1 MacBook Air (8 GB) and realme RMX3930/T612 Android phone (5.63 GiB OS-visible RAM). Each device completed 24 configurations once: two model sizes × Q4_K_M/Q8_0 weights × 256/1,024/2,048 input tokens × 128/512 output tokens.
+---
 
-These are **48 exploratory observations, n=1 per configuration/device**. They support descriptive comparisons, with no standard deviation, significance, repeatability, or strict thermal-stabilization claim. The original [assignment objectives](PROJECT_OBJECTIVES.md) call for repeated measurements and additional profiling; those remain incomplete. See the [protocol and measurement boundaries](docs/protocol.md).
+## Overview
 
-## View the results
+This repository contains the reproducible CPU benchmarking testbed, raw telemetry logs, analysis pipelines, and final submission deliverables for profiling **Qwen2.5-0.5B-Instruct** and **Qwen2.5-1.5B-Instruct** (`Q4_K_M` and `Q8_0` GGUF) across two edge devices using a pinned `llama.cpp` (`b6784`, commit `79967ec596c0dacfd2251b085a57e79df292b1cc`) CPU baseline:
 
-- [Two-device comparison and complete numerical table](analysis/two-device-android-20261115-presentation-usb/COMPARISON.md).
-- [Matched observations CSV](analysis/two-device-android-20261115-presentation-usb/matched_observations.csv) and [workload-identity audit](analysis/two-device-android-20261115-presentation-usb/audit.json): all 24 pairs use identical prompt text, token IDs, and request JSON.
-- [Mac observations CSV](analysis/mac-20261113-presentation-v2/validated_runs.csv) and [coverage audit](analysis/mac-20261113-presentation-v2/audit.json).
-- [Android exploratory summary (`n=1`)](analysis/android-20261115-presentation-usb/SUMMARY.md), [observations CSV](analysis/android-20261115-presentation-usb/validated_runs.csv), and [coverage audit](analysis/android-20261115-presentation-usb/audit.json).
-- **Controlled Android repeated study (`n=3`, strict 60 s thermal gating & ≥ 120 s repeat gap):** [Controlled Android summary](analysis/android-20261206-controlled/SUMMARY.md), [**Controlled vs. Exploratory Findings: Resolving the 0.5B Q4/Q8 Presentation Anomaly & DVFS Confounder**](docs/controlled-findings.md), [per-configuration means & SDs (`aggregates.csv`)](analysis/android-20261206-controlled/aggregates.csv), [validated individual runs (`validated_runs.csv`)](analysis/android-20261206-controlled/validated_runs.csv), [KV-cache `f16` vs `q8_0` comparison](analysis/android-20261206-controlled/kv_comparison.json), [independent audit](analysis/android-20261206-controlled/audit.json), and [controlled pilot audit (`2/2` largest-case repeats)](analysis/android-20261206-pilot-dotprod/SUMMARY.md). *(Do not pool controlled `n=3` observations with earlier `n=1` exploratory runs; Mac main matrix remains exploratory `n=1`, and Android inference energy remains unavailable under USB charging.)*
+- **Apple M1 MacBook Air** (8 GB unified RAM, macOS, Apple Accelerate, 4 threads, Metal disabled)
+- **realme RMX3930 / C61** (Unisoc T612, 5.63 GiB OS-visible RAM, Android 14, `armv8.2-a+dotprod+fp16`, 4 threads)
 
-![Largest-condition comparison](analysis/two-device-android-20261115-presentation-usb/largest_condition_comparison.png)
+### Key Completed Studies
 
-![Controlled Android n=3 Crossover & DVFS Resolution](analysis/android-20261206-controlled/quantization_crossover_and_dvfs.png)
+- **Controlled Android Study (`android-20261206-controlled`):** `106/106` validated tasks (`72/72` main `n=3` runs across 24 configs + KV-cache `F16` vs. `Q8_0` + 0.5 Hz ADB monitor overhead substudy).
+- **Controlled Mac Study (`mac-20261206-cpu-v1`):** `108/108` validated tasks (`72/72` main `n=3` runs across 24 configs with `macmon` component-rail energy + KV-cache `F16` vs. `Q8_0` + 1 Hz RSS overhead substudy).
+- **Held-Out Quality (`mac-20261206-perplexity-v1`):** WikiText-2 perplexity across 100 chunks (`51,200` tokens, `ctx=512`).
+- **Exploratory November Context:** Single-pass (`n=1`) two-device comparison (`mac-20261113-presentation-v2`, `android-20261115-presentation-usb`) and cooled-vs.-uncooled Mac demonstration (`mac-cooled-demo-20261113`).
 
-At 2,048 input / 512 output tokens, Android 1.5B Q8_0 decoded at 2.993 tokens/s, with 463.64 s request wall time and 1,677 MiB sampled peak RSS; Q4_K_M observed 3.583 tokens/s, 420.60 s, and 1,292 MiB. Android inference energy is unavailable. Mac energy estimates cover CPU/GPU/ANE components during the request, not whole-device or isolated decode energy. Different CPU kernels, operating systems, thermal histories, memory accounting, and sensor cadences prevent a hardware-only causal comparison.
+---
 
-## Regenerate the published analysis
+## Final Deliverables
 
-No phone, model download, or inference runtime is needed to check the saved evidence. Use Python 3.11 or later:
+- **Final Report:** [deliverables/report/report.pdf](deliverables/report/report.pdf) (LaTeX source: [deliverables/report/report.tex](deliverables/report/report.tex))
+- **Presentation Slides:** [deliverables/slides/effai_slides.pdf](deliverables/slides/effai_slides.pdf) & [effai_slides.pptx](deliverables/slides/effai_slides.pptx)
+- **Demo Video (< 2 min):** [deliverables/demo/effai_two_device_live_demo.mp4](deliverables/demo/effai_two_device_live_demo.mp4) & [DEMO_SCRIPT.md](deliverables/demo/DEMO_SCRIPT.md)
 
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 analysis/analyze.py --session mac-20261113-presentation-v2
-python3 analysis/analyze_android.py --session android-20261115-presentation-usb
-python3 analysis/compare_devices.py --android-session android-20261115-presentation-usb
+---
+
+## Repository Structure
+
+```text
+├── analysis/                  # Audit, aggregation, and plotting scripts + outputs
+├── configs/                   # Frozen study, model, and pilot configurations
+├── deliverables/
+│   ├── demo/                  # Final <2-min demo video and speaking script
+│   ├── report/                # Final LaTeX report, BibTeX, figures, and PDF
+│   └── slides/                # Presentation slides (PDF & PPTX)
+├── docs/                      # Protocol, device inventory, findings, and manifest
+├── prompts/                   # Frozen technical prompt corpus (corpus-v1.txt)
+├── results/                   # Raw per-run JSON/SSE/sensor logs
+└── scripts/                   # Model fetch, runtime build, study runners, and verifier
+```
+
+---
+
+## Reproduction
+
+Install Python 3.11+ dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 1. Verify Raw Evidence & Re-Run Analysis (No Hardware Needed)
+
+```bash
+python3 analysis/analyze_android.py --session android-20261206-controlled
+python3 analysis/analyze_controlled.py --session mac-20261206-cpu-v1
 python3 scripts/verify_evidence.py
 ```
 
-The analyzers regenerate CSV/JSON, audit coverage and token/timing checks, and plots. The final verifier checks the retained evidence manifest, frozen source/config hashes, and 24/24 paired coverage. Plot bytes may vary with the rendering environment; numerical records must agree.
+### 2. Re-Run Hardware Benchmarks (Optional)
 
-## Run new experiments
-
-The runtime is llama.cpp commit `79967ec596c0dacfd2251b085a57e79df292b1cc`, CPU only, four threads, one request, F16 KV cache, and 3,072 context capacity. Models, revisions, download URLs, sizes, and SHA-256 checksums are pinned in [configs/models.json](configs/models.json). Fixed output budgets use `ignore_eos`; this measures fixed work, not conversational stopping quality.
-
-For Mac, install Git, curl, CMake, Xcode command-line tools, and `macmon` (`brew install cmake macmon`). The collector expects `/opt/homebrew/bin/macmon`. Then:
-
-```sh
+```bash
+# Fetch pinned GGUF models and build runtimes
 python3 scripts/fetch_models.py
-sh scripts/build_runtime.sh
-python3 scripts/run_study.py --session mac-NEW-presentation \
-  --study-config configs/presentation-pilot.json
-python3 analysis/analyze.py --session mac-NEW-presentation
+bash scripts/build_runtime.sh          # macOS CPU/Accelerate
+bash scripts/build_android.sh          # Android armv8.2-a+dotprod+fp16 (requires NDK)
+
+# Run controlled n=3 suites
+python3 scripts/run_study.py --config configs/study.json --session mac-20261206-cpu-v1
+python3 scripts/run_android_study.py --config configs/study.json --session android-20261206-controlled --target USB
 ```
-
-Use a fresh session ID and retain all logs, including failures. Do not rerun inference into the published session folders. [Android reproduction](docs/android-handoff.md) covers NDK build, transfer, checksums, smoke/pilot, and the exploratory matrix. [Device inventory](docs/android-device.md) records the actual platform and monitoring limits. New builds and sensor conditions can produce different observations; hashes identify the historical binaries.
-
-## Repository contents
-
-| Path | Purpose |
-| --- | --- |
-| `scripts/`, `analysis/*.py` | Model retrieval, pinned runtime builds, measurement, and analysis |
-| `configs/`, `prompts/` | Workloads, model manifest, exploratory settings, and separate full controlled protocol |
-| `results/mac-20261113-presentation-v2/` | Frozen Mac session, requests, responses, timings, logs, and sampled sensors |
-| `results/android-20261115-presentation-usb/` | Frozen Android session and complete raw evidence |
-| `results/android-20261115-pilot-{v2,dotprod}/` | Largest-condition warm-up and inherited idle-reference provenance; excluded from headline observations |
-| `results/*setup/`, `results/android-readiness-20261115/` | Build and selected device inventory evidence |
-| `analysis/*/` | Derived tables, plots, and audits |
-| `docs/` | Protocol, device boundaries, and reproduction instructions |
-
-[Evidence manifest](docs/evidence-manifest.json) records SHA-256 and size for every retained raw-evidence file. Raw session harness copies preserve the code actually used; executable entry points are under `scripts/`. Weights and runtime binaries are retrieved/built outside Git. Reports, slides, video production files, internal planning, and abandoned setup attempts are maintained separately from this reproduction repository.

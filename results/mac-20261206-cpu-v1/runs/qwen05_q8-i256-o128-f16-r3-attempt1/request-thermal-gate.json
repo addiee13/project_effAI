@@ -1,0 +1,17 @@
+[
+  {
+    "at": "2026-12-07T08:33:51.227239+00:00",
+    "wait_seconds": 0.006527709003421478,
+    "sample_count": 59,
+    "coverage_seconds": 58.82451854100509,
+    "minimum": 32.6567497253418,
+    "maximum": 33.6408805847168,
+    "mean": 32.874982478254935,
+    "idle_baseline_celsius": 36.869188728979076,
+    "repeat_gap_satisfied": true,
+    "cpu_active_ratio_mean": 0.07966071203098458,
+    "cpu_power_w_mean": 0.1161309558961351,
+    "idle_activity_rule_satisfied": true,
+    "accepted": true
+  }
+]

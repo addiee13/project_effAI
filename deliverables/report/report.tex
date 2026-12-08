@@ -32,16 +32,17 @@
 
 \begin{document}
 
-\begin{center}
-  {\LARGE\bfseries Efficiency Profiling of Small Language Models on Edge Hardware}\\[6pt]
-  {\normalsize\bfseries Vrushti Patel \quad Adam Dalwai \quad Mahean Seam}\\[2pt]
-  {\small Department of Computer Science, Georgia State University \quad|\quad Topic 1 \quad|\quad December 7, 2026}\\[2pt]
-  {\small\textbf{GitHub Repository:} \url{https://github.com/addiee13/project_effAI}}
-\end{center}
-
-\vspace{2pt}
-\hrule
-\vspace{6pt}
+\thispagestyle{empty}
+\vspace*{2.5in}
+\begin{flushleft}
+  {\Large\bfseries Efficient AI}\\[8pt]
+  {\LARGE\bfseries Efficiency profiling of small language models on edge hardware}\\[10pt]
+  {\large\bfseries Vrushti Patel, Adam Dalwai, Mahean Seam}\\[6pt]
+  {\large\bfseries December 7, 2026}\\[10pt]
+  {\normalsize\bfseries GitHub Repository:} \url{https://github.com/addiee13/project_effAI}
+\end{flushleft}
+\newpage
+\setcounter{page}{1}
 
 \begin{abstract}
 \noindent Running a language model locally avoids cloud latency and keeps data on the device, but on a phone or laptop the model has to share memory, battery, and thermal headroom with the rest of the system. Knowing that a model simply runs is not enough to decide whether it is practical. We ran a controlled CPU benchmark across two edge devices---a \textbf{realme RMX3930} (realme~C61, Unisoc~T612, 5.63~GiB OS-visible RAM, Android~14) and an \textbf{Apple M1 MacBook Air} (8~GB unified RAM, macOS)---using llama.cpp (b6784) with Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct in Q4\_K\_M and Q8\_0 formats across three prompt lengths ($256$, $1{,}024$, and $2{,}048$ tokens) and two output lengths ($128$ and $512$ tokens). To reduce thermal carryover, we waited for each device to cool before every run and repeated all 24 configurations three times, completing \textbf{72/72} Android main runs and \textbf{108/108} scheduled Mac tasks.

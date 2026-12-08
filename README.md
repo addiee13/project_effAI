@@ -24,8 +24,7 @@ This repository contains the reproducible CPU benchmarking testbed, raw telemetr
 ## Final Deliverables
 
 - **Final Report:** [deliverables/report/report.pdf](deliverables/report/report.pdf) (LaTeX source: [deliverables/report/report.tex](deliverables/report/report.tex))
-- **Presentation Slides:** [deliverables/slides/effai_slides.pdf](deliverables/slides/effai_slides.pdf) & [effai_slides.pptx](deliverables/slides/effai_slides.pptx)
-- **Demo Video (< 2 min):** [deliverables/demo/effai_two_device_live_demo.mp4](deliverables/demo/effai_two_device_live_demo.mp4) & [DEMO_SCRIPT.md](deliverables/demo/DEMO_SCRIPT.md)
+- **Demo Speaking Script:** [deliverables/demo/DEMO_SCRIPT.md](deliverables/demo/DEMO_SCRIPT.md) (video submitted separately on iCollege)
 
 ---
 
@@ -35,9 +34,8 @@ This repository contains the reproducible CPU benchmarking testbed, raw telemetr
 ├── analysis/                  # Audit, aggregation, and plotting scripts + outputs
 ├── configs/                   # Frozen study, model, and pilot configurations
 ├── deliverables/
-│   ├── demo/                  # Final <2-min demo video and speaking script
-│   ├── report/                # Final LaTeX report, BibTeX, figures, and PDF
-│   └── slides/                # Presentation slides (PDF & PPTX)
+│   ├── demo/                  # Final demo speaking script
+│   └── report/                # Final LaTeX report, BibTeX, figures, and PDF
 ├── docs/                      # Protocol, device inventory, findings, and manifest
 ├── prompts/                   # Frozen technical prompt corpus (corpus-v1.txt)
 ├── results/                   # Raw per-run JSON/SSE/sensor logs

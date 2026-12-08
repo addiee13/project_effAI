@@ -1,0 +1,447 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[top=0.75in,bottom=0.80in,left=0.85in,right=0.85in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=navyaccent,citecolor=navyaccent,urlcolor=navyaccent]{hyperref}
+\urlstyle{same}
+
+\definecolor{navyaccent}{HTML}{142D55}
+
+\setlist[itemize]{nosep,leftmargin=1.4em,topsep=3pt,partopsep=0pt}
+\setlist[enumerate]{nosep,leftmargin=1.6em,topsep=3pt,partopsep=0pt}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Efficiency Profiling of Small Language Models on Edge Hardware}\\[6pt]
+  {\normalsize\bfseries Vrushti Patel \quad Adam Dalwai \quad Mahean Seam}\\[2pt]
+  {\small Department of Computer Science, Georgia State University \quad|\quad Topic 1 \quad|\quad December 7, 2026}\\[2pt]
+  {\small\textbf{GitHub Repository:} \url{https://github.com/addiee13/project_effAI}}
+\end{center}
+
+\vspace{2pt}
+\hrule
+\vspace{6pt}
+
+\begin{abstract}
+\noindent Running a language model locally avoids cloud latency and keeps data on the device, but on a phone or laptop the model has to share memory, battery, and thermal headroom with the rest of the system. Knowing that a model simply runs is not enough to decide whether it is practical. We ran a controlled CPU benchmark across two edge devices---a \textbf{realme RMX3930} (realme~C61, Unisoc~T612, 5.63~GiB OS-visible RAM, Android~14) and an \textbf{Apple M1 MacBook Air} (8~GB unified RAM, macOS)---using llama.cpp (b6784) with Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct in Q4\_K\_M and Q8\_0 formats across three prompt lengths ($256$, $1{,}024$, and $2{,}048$ tokens) and two output lengths ($128$ and $512$ tokens). To reduce thermal carryover, we waited for each device to cool before every run and repeated all 24 configurations three times, completing \textbf{72/72} Android main runs and \textbf{108/108} scheduled Mac tasks.
+
+Three main findings stood out. First, on Android, the better quantization format reversed with model size: at 1.5B, Q4\_K\_M beat Q8\_0 across all six workloads ($+18.9\%$ to $+27.1\%$ faster decode) while using $0.62$~GiB less memory, whereas at 0.5B, Q8\_0 was faster in prefill ($+11.1\%$ to $+16.9\%$) and slightly faster in decode ($+0.5\%$ to $+4.8\%$). Second, on the M1 Mac, Q4\_K\_M improved decode speed at both sizes ($+13.9\%$ to $+27.9\%$ on 0.5B; $+44.9\%$ to $+74.4\%$ on 1.5B) while increasing WikiText-2 perplexity by only $+3.04\%$ and $+4.16\%$ across $51{,}200$ tokens. Third, compressing the KV cache from F16 to Q8\_0 at $2{,}048/128$ slowed decode on both devices ($-16.8\%$ on Android; $-11.0\%$ and $+32.3\%$ component energy on Mac). All code, configurations, raw logs, and analysis scripts are available at \url{https://github.com/addiee13/project_effAI}.
+\end{abstract}
+
+\section{Introduction}
+Running a language model locally can reduce dependence on network connectivity and remote services. On a phone or laptop, however, the model has to share memory, compute, battery, and thermal headroom with the rest of the system. Knowing that a model runs is not enough to choose a setup for real use; practical deployment also depends on how long the user waits for the first token, how fast text streams afterward, how prompt and output lengths scale, and whether enough memory remains for the operating system.
+
+Our project began as a broader profiling effort, and several early assumptions had to change once we checked real hardware limits. Our original proposal paired TinyLlama~1.1B with Qwen2.5~3B and a 128-token output budget. Before we could time a single long request, we found that TinyLlama's 2,048-token context window could not fit a 2,048-token prompt plus 128 generated tokens, and Qwen2.5~3B in Q8\_0 ($\approx 3.62$~GB) risked exceeding available memory on a 6--8~GB phone alongside Android, KV state, and runtime buffers. We switched to Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct (Q4\_K\_M and Q8\_0) and expanded the output budget to both $128$ and $512$ tokens so that every weight-format comparison uses the same architecture, tokenizer, and training checkpoint.
+
+After our November exploratory demo session, we also incorporated the advice we received to turn those initial single-pass observations into a rigorous final study: repeating all 24 configurations three times on both devices with pre-request cooling and randomized order, adding WikiText-2 perplexity so speed is paired with language-modeling quality, and testing KV-cache quantization and monitoring overhead separately.
+
+This paper presents a controlled study of CPU inference on one Android phone (\textbf{realme RMX3930}, Unisoc~T612) and one laptop (\textbf{Apple M1 MacBook Air}), using fixed llama.cpp builds and a shared prompt corpus. We focus on four research questions:
+\begin{enumerate}
+  \item How do Q4\_K\_M and Q8\_0 weight files affect prefill throughput, decode throughput, sampled process memory (RSS), and request wall time for 0.5B and 1.5B Qwen2.5 models on each device?
+  \item How does increasing input length from $256$ to $1{,}024$ to $2{,}048$ tokens change performance, memory, and Mac component energy when output length is fixed?
+  \item Does quantizing the KV cache from F16 to Q8\_0 improve the memory footprint enough to offset any performance or energy cost in a long-context condition ($2{,}048/128$)?
+  \item How should thermal carryover, CPU frequency scaling (DVFS), and sensor boundaries constrain the interpretation of edge-device results?
+\end{enumerate}
+
+Model, quantization, input length, and output length are treated as interacting experimental factors. We do not estimate a universal effect of ``4-bit versus 8-bit,'' because kernel support, quantization layout, model size, runtime build, and device all matter.
+
+\textbf{Contributions.} This work delivers:
+\begin{itemize}
+  \item A reproducible, checksum-verified CPU inference testbed and fixed prompt corpus shared at \url{https://github.com/addiee13/project_effAI}.
+  \item A repeatable cooling and spacing protocol with verified logs for \textbf{72/72} controlled Android main runs and \textbf{108/108} controlled Mac tasks.
+  \item Evidence that the faster quantization format on an ARMv8.2 DOTPROD mobile CPU switches between 0.5B and 1.5B, contrasted with consistent Q4\_K\_M speedups on Apple M1 alongside WikiText-2 perplexity ($51{,}200$ tokens) and Mac component-rail energy.
+  \item Separate tests of KV-cache quantization (F16 vs.\ Q8\_0) and monitoring overhead on both devices, plus a discussion of what we could not measure (Android energy and isolated hardware effects).
+\end{itemize}
+
+\section{Related Work}
+\textbf{Quantization methods.} Quantization shrinks model weights and reduces memory traffic while aiming to preserve accuracy. GPTQ uses approximate second-order information to compress weights to low bit widths~\cite{frantar2022gptq}, while AWQ protects important weight channels based on activation distributions~\cite{lin2023awq}. Both papers show that quantization performance depends on more than bit width alone: group structure, scale metadata, outlier handling, and kernel support all matter. We do not re-implement GPTQ or AWQ here; instead, we compare published GGUF files (Q4\_K\_M and Q8\_0) on a llama.cpp CPU runtime, since GPU results for one quantization method do not automatically carry over to CPU kernels with different block layouts.
+
+\textbf{Models.} The Qwen2.5 technical report describes open-weight instruction-tuned models across several sizes, including the 0.5B and 1.5B checkpoints used here~\cite{qwen25_report}. Testing two sizes from the same family lets us compare weight formats without changing the tokenizer or training recipe, though it does not rank different model families against each other.
+
+\textbf{Inference systems.} Previous systems studies show that bottlenecks shift between prompt processing (prefill) and token generation (decode). PowerInfer uses activation locality to speed up serving on consumer GPUs~\cite{song2023powerinfer}, MLC~LLM compiles models for portable deployment~\cite{mlcllm}, and llama.cpp provides a C/C++ runtime with CPU SIMD and platform BLAS backends~\cite{llamacpp}. Because llama-bench skips tokenization, chat-template formatting, and sampling, our harness runs llama-server over local HTTP/SSE so we can separate model loading, prefill, decode, and client-side token arrival times.
+
+\textbf{On-device measurement.} Benchmarking edge devices also requires careful measurement~\cite{williams2009roofline,pope2023scaling}. Autoregressive decoding reuses past keys and values from the KV cache~\cite{vaswani2017attention}, which makes memory bandwidth and heat dissipation key limits. To reduce these measurement problems, we let both devices cool before each run, saved the raw logs, and conducted separate experiments for cache compression and monitoring overhead.
+
+\section{Methodology}
+\subsection{Experimental design}
+Each controlled main matrix is a full $2 \times 2 \times 3 \times 2$ factorial design with $24$ configurations. Each configuration received one same-process warm-up followed by $n=3$ measured repeats, yielding $72$ measured main requests and $24$ warm-ups per device. Configuration blocks were randomized with a frozen seed (20261113).
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Controlled factorial design across both devices.}
+\label{tab:design}
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+\textbf{Factor} & \textbf{Values} & \textbf{Held constant / notes} \\
+\midrule
+Model & Qwen2.5-0.5B-Instruct; Qwen2.5-1.5B-Instruct & Same family; two scales \\
+Weight quant & Q4\_K\_M; Q8\_0 & Pinned GGUF files and SHA-256 checksums \\
+Prompt input & $256$; $1{,}024$; $2{,}048$ tokens & Exact runtime-tokenized counts \\
+Generated output & $128$; $512$ tokens & Fixed output; ignore\_eos=true \\
+Runtime & llama.cpp CPU, 4 threads & Single request; 3,072-position context \\
+KV cache & F16 (main matrix) & Separate Q8\_0 KV substudy ($2{,}048/128$) \\
+Repeats & $n=3$ measured per configuration & One warm-up per block; $\ge 120$~s repeat gap \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All workloads draw from a frozen technical prompt corpus (prompts/corpus-v1.txt) with exact runtime-tokenized input counts rather than character approximations. Sampling uses temperature $0$ with a fixed seed, prompt caching is disabled (cache\_prompt=false), and ignore\_eos=true forces the full output budget so every cell measures a fixed amount of work.
+
+\subsection{Thermal and system controls}
+Controlled pilots on both devices established pre-study idle references and validated two largest-workload repeats ($1.5\text{B}$ Q8\_0, $2{,}048/512$) before the main matrices began:
+\begin{itemize}
+  \item \textbf{Android phone (realme~RMX3930):} Fixed SoC-proxy idle reference of $32.8203\,^\circ\mathrm{C}$. Before every measured request, a fresh 60~s window ($\approx 30$ samples at 2~s cadence) required: SoC range $\le 1.0\,^\circ\mathrm{C}$, SoC mean $\le 34.8203\,^\circ\mathrm{C}$ ($\text{idle}+2.0\,^\circ\mathrm{C}$), thermal status $0$, mean CPU active ratio $\le 0.35$, battery $\ge 14\%$, and $\ge 120$~s since the prior repeat of that configuration. Stock DVFS remained active, screen was off, and the phone was USB-charging. Android energy was not estimated because sysfs power files returned permission denied and Perfetto~v34 counters were unvalidated under charging.
+  \item \textbf{Apple M1 Mac:} Fixed CPU-die idle reference of $36.869\,^\circ\mathrm{C}$ (60~s range $0.805\,^\circ\mathrm{C}$). Before every task, a 60~s gate required temperature range $\le 1.0\,^\circ\mathrm{C}$, mean $\le 38.869\,^\circ\mathrm{C}$, low idle CPU activity, and $\ge 120$~s repeat gap. During setup, background mediaanalysisd ($\approx 111\%$ CPU) repeatedly broke the $1.0\,^\circ\mathrm{C}$ gate until we terminated it alongside Chrome, dropping idle CPU active ratio to $0.089$ ($0.074$~W). The laptop ran on AC power with caffeinate -dimsu over an 8h\,45m\,05s overnight window.
+\end{itemize}
+
+\subsection{Metrics and audit boundaries}
+\begin{itemize}
+  \item \textbf{Prefill and decode throughput:} Runtime-reported prompt-processing and incremental generation rates (tokens/s); primary performance metrics.
+  \item \textbf{Request wall time:} Elapsed interval for the already-tokenized prompt; excludes model load and client tokenization/template rendering.
+  \item \textbf{Sampled peak RSS:} Maximum sampled process resident-set size ($\text{KiB}/1024$ in MiB) at 0.5~Hz (Android) or 1~Hz (Mac); includes mapped model pages and is not an OS lifetime maximum.
+  \item \textbf{Temperature:} Android HAL SoC thermistor proxy vs.\ Mac macmon CPU die sensor; not directly comparable across devices.
+  \item \textbf{Energy (Mac only):} Trapezoidal integration of macmon CPU+GPU+ANE component-rail power across request timestamps; gross component-rail energy, not wall-outlet power. Unavailable on Android.
+\end{itemize}
+
+Independent audits recheck saved prompts, request JSON, final SSE events, exact input/output token counts, stop reason (limit), zero truncation, disabled prompt cache, rate denominators, repeat spacing, and recomputed thermal windows. Android reports \textbf{72/72} valid main runs ($24/24$ with $n=3$, $0$ invalid, minimum repeat gap $121.1$~s); Mac reports \textbf{108/108} valid scheduled tasks ($72/72$ main runs, $2$ pilots, $6$ paired 1~Hz RSS overhead runs, $24$ warm-ups, $4$ KV-cache runs, $108/108$ thermal gates accepted).
+
+\subsection{Statistics}
+Each configuration is summarized by arithmetic mean and sample SD (denominator $n-1$) over its three repeats. Relative effects compare configuration means, e.g., $100 \times (\text{Q4 mean}/\text{Q8 mean} - 1)$. Repeat SDs capture within-session variability only; no significance tests are claimed.
+
+\subsection{Earlier exploratory sessions}
+Before the December controlled studies, we ran November single-pass ($n=1$) exploratory sessions on both the Android phone and the M1 Mac, plus a four-case thermal cooling test on the Mac. In the November Android session, configurations ran in four back-to-back model blocks (1.5B~Q8\_0, then 1.5B~Q4\_K\_M, then 0.5B~Q4\_K\_M, and finally 0.5B~Q8\_0) with only a single 30~s thermal check per block. Because 0.5B~Q4\_K\_M ran immediately after the hot 1.5B~Q4\_K\_M block ($85.4$--$88.2\,^\circ\mathrm{C}$), it experienced Cortex-A75 DVFS throttling and appeared tied with 0.5B~Q8\_0 ($7.478$ vs.\ $7.482$~tok/s at $2{,}048/512$). Taking feedback from the November demo session directly into account, we replaced that single-pass schedule with randomized interleaving, three repeats per configuration, pre-request cooling gates, and a held-out perplexity check in December. Sections~5 and~6 use the November sessions strictly as exploratory context.
+
+\section{System Implementation}
+\subsection{Software and hardware stack}
+Both devices run a pinned llama.cpp revision (b6784, commit 79967ec596c0dacfd2251b085a57e79df292b1cc) compiled for CPU-only execution with 4 threads and a 3,072-position context:
+\begin{itemize}
+  \item \textbf{Android phone:} \textbf{realme RMX3930} (realme~C61), Unisoc~T612 SoC ($2\times\text{Cortex-A75}$ + $6\times\text{Cortex-A55}$), Android~14 (API~34), arm64-v8a, $5.63$~GiB OS-visible RAM ($5{,}905{,}952$~KiB MemTotal). After inspecting /proc/cpuinfo features (asimddp, fphp, asimdhp), we cross-compiled with Android NDK~r27-beta1 targeting armv8.2-a+dotprod+fp16 (binary SHA-256 c80a55ba...).
+  \item \textbf{Laptop:} \textbf{Apple M1 MacBook Air}, 8~GB unified RAM, macOS, compiled with GGML\_METAL=OFF and GGML\_ACCELERATE=ON (Apple Accelerate BLAS micro-kernels).
+\end{itemize}
+
+We encountered several setup issues while getting the Android benchmark to run reliably during initial setup: switching from an initially unauthorized USB ADB prompt to wireless debugging, fixing an /init permission abort when launching the binary from /, catching an off-by-one predicted\_n validator assumption before main runs, and moving back to wired USB ADB (adb -d) after an unexplained wireless SSE stream drop at 368 tokens during warm-up. Figure~\ref{fig:arch} summarizes the end-to-end measurement and audit pipeline.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  box/.style={draw=navyaccent!80!black, rounded corners=2pt, fill=navyaccent!4, align=center, font=\footnotesize, inner sep=5pt, minimum height=9mm},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=navyaccent!80!black}
+]
+  \node[box] (corpus) {Frozen Corpus \& Configs\\corpus-v1.txt, study.json};
+  \node[box, right=of corpus] (harness) {Benchmarking Harness\\60~s Thermal Gate \& Seeded Order};
+  \node[box, right=of harness] (runtime) {llama.cpp (llama-server)\\4 CPU Threads, ctx=3072};
+  \node[box, below=of runtime] (hw) {Edge Hardware\\RMX3930 (T612) \& Apple M1};
+  \node[box, left=of hw] (telem) {Telemetry Collectors\\ADB HAL/RSS \& macmon};
+  \node[box, left=of telem] (audit) {Independent Auditor\\\& verify\_evidence.py};
+
+  \draw[arr] (corpus) -- (harness);
+  \draw[arr] (harness) -- (runtime);
+  \draw[arr] (runtime) -- (hw);
+  \draw[arr] (hw) -- (telem);
+  \draw[arr] (telem) -- (audit);
+  \draw[arr] (harness.south) |- ([yshift=2.5mm]audit.north) -- (audit.north);
+\end{tikzpicture}
+\caption{End-to-end benchmarking, telemetry, and independent audit pipeline across both devices.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Collection, substudies, and reproduction}
+Each controlled session follows a six-stage workflow: (1) fetch pinned GGUFs and verify SHA-256 hashes against configs/models.json; (2) verify runtime binary hashes and build flags; (3) run the controlled pilot to lock the idle baseline and validate largest-workload repeatability; (4) execute the randomized matrix while retaining per-run prompts, requests, SSE streams, server logs, and compressed telemetry; (5) run the independent analyzer; and (6) verify frozen hashes and audit completeness. Separate substudies quantify KV-cache quantization (F16 vs.\ Q8\_0 at $2{,}048/128$, $n=3$), monitoring overhead (0.5~Hz ADB on Android; 1~Hz RSS on Mac, $n=3$ pairs at $256/128$), and WikiText-2 perplexity ($51{,}200$ tokens, ctx=512)~\cite{merity2016pointer}.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Repository artifacts (\url{https://github.com/addiee13/project_effAI}).}
+\label{tab:artifacts}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Item} & \textbf{Location} \\
+\midrule
+Controlled Android raw logs \& aggregates & results/android-20261206-controlled/\newline analysis/android-20261206-controlled/ \\
+Controlled Mac raw logs \& aggregates & results/mac-20261206-cpu-v1/, analysis/mac-20261206-cpu-v1/ \\
+WikiText-2 perplexity logs & results/mac-20261206-perplexity-v1/perplexity\_summary.json \\
+Thermal/DVFS crossover analysis & docs/controlled-findings.md \\
+Protocol, models, and corpus & configs/study.json, configs/models.json, prompts/corpus-v1.txt \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+From the repository root (Python~3.11+ with project dependencies installed), the analyses and frozen-hash checks reproduce without rerunning hardware inference:
+\begin{small}
+\begin{verbatim}
+python3 analysis/analyze_android.py --session android-20261206-controlled
+python3 analysis/analyze_controlled.py --session mac-20261206-cpu-v1
+python3 scripts/verify_evidence.py
+\end{verbatim}
+\end{small}
+
+\textbf{Abbreviations.} ADB, Android Debug Bridge; ANE, Apple Neural Engine; DVFS, dynamic voltage and frequency scaling; GGUF, runtime model-file format; GQA, grouped-query attention; HAL, Hardware Abstraction Layer; KV, key/value attention cache; PPL, perplexity; RSS, resident set size; SD, sample standard deviation; SoC, system on chip; SSE, Server-Sent Events; tok/s, tokens per second.
+
+\section{Empirical Results and Analysis}
+\subsection{Android quantization crossover (controlled $n=3$)}
+Under strict pre-request thermal gating on the realme~RMX3930, the direction of the quantization effect reverses between 0.5B and 1.5B:
+\begin{itemize}
+  \item \textbf{At 1.5B:} Q4\_K\_M outperformed Q8\_0 in both prefill and decode across all six workloads. Decode gains ranged from $+18.9\%$ to $+27.1\%$, prefill gains from $+10.3\%$ to $+13.6\%$, and mean sampled peak RSS dropped from $1{,}794$~MiB to $1{,}170$~MiB ($-0.62$~GiB).
+  \item \textbf{At 0.5B:} Q8\_0 was faster in every matched condition---prefill by $+11.1\%$ to $+16.9\%$ and decode by $+0.5\%$ to $+4.8\%$---while Q4\_K\_M still lowered mean sampled RSS from $664$~MiB to $554$~MiB. At $2{,}048/128$, the decode gap ($0.042$~tok/s) is smaller than the Q4\_K\_M repeat SD ($0.051$), so 0.5B decode is best read as nearly tied with a slight Q8\_0 edge, whereas prefill clearly favors Q8\_0.
+\end{itemize}
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Unweighted mean (and min--max range) of six per-condition Android differences.}
+\label{tab:android_crossover}
+\begin{tabularx}{\linewidth}{@{}l l l l l l@{}}
+\toprule
+\textbf{Model} & \textbf{Faster} & \textbf{Decode diff.} & \textbf{Prefill diff.} & \textbf{Wall diff.} & \textbf{Sampled RSS diff.} \\
+\midrule
+0.5B & Q8\_0 & $+2.4\%$ ($+0.5$ to $+4.8\%$) & $+14.1\%$ ($+11.1$ to $+16.9\%$) & $-7.7\%$ ($6.1$ to $10.3\%$ lower) & $+19.8\%$ ($1.4$ to $31.5\%$ higher) \\
+1.5B & Q4\_K\_M & $+22.7\%$ ($+18.9$ to $+27.1\%$) & $+12.2\%$ ($+10.3$ to $+13.6\%$) & $-14.2\%$ ($10.1$ to $19.5\%$ lower) & $-34.6\%$ ($30.3$ to $42.4\%$ lower) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures_color/android_quantization_crossover_and_dvfs.png}
+  \caption{Controlled Android model-size $\times$ quantization crossover ($n=3$ means) and comparison against the November $n=1$ sequential-order session. Clock-frequency traces apply strictly to the earlier exploratory session.}
+  \label{fig:android_crossover}
+\end{figure}
+
+\textbf{Hypothesis.} ARMv8.2 DOTPROD (sdot) maps directly onto signed 8-bit weights in Q8\_0, whereas Q4\_K\_M requires unpacking 4-bit/6-bit super-block scales and minimums before arithmetic. At 1.5B ($1{,}013$~MiB vs.\ $1{,}763$~MiB weight buffer), DRAM traffic dominates so Q4\_K\_M wins decisively; at 0.5B ($463$~MiB vs.\ $639$~MiB), unpacking overhead offsets the smaller traffic savings. Because no kernel-level profiler or DRAM counter was run, we present this mechanism as a hypothesis rather than an experimentally verified explanation.
+
+\subsection{Condition-level Android results (all 24 configurations)}
+Table~\ref{tab:android_24} reports all 24 controlled Android configurations ($n=3$, mean $\pm$ sample SD). Throughput and wall-time SDs are mostly $<1\%$, confirming tight within-session repeatability. Sampled RSS shows larger variance in isolated cells (e.g., $\pm 74.29$~MiB on 0.5B Q4\_K\_M $1{,}024/512$) due to 0.5~Hz sampling and OS page residency.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\caption{Controlled Android main matrix ($n=3$ mean $\pm$ sample SD).}
+\label{tab:android_24}
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Quant.} & \textbf{In / Out} & \textbf{Prefill (tok/s)} & \textbf{Decode (tok/s)} & \textbf{Wall (s)} & \textbf{Peak RSS (MiB)} \\
+\midrule
+0.5B & Q4\_K\_M & 256 / 128   & $26.63 \pm 0.08$ & $11.011 \pm 0.137$ & $21.3 \pm 0.1$ & $584.0 \pm 0.00$ \\
+0.5B & Q4\_K\_M & 256 / 512   & $26.67 \pm 0.06$ & $10.282 \pm 0.066$ & $59.4 \pm 0.3$ & $568.4 \pm 0.03$ \\
+0.5B & Q4\_K\_M & 1,024 / 128 & $23.18 \pm 0.03$ & $9.197 \pm 0.117$  & $58.1 \pm 0.2$ & $558.4 \pm 0.24$ \\
+0.5B & Q4\_K\_M & 1,024 / 512 & $23.18 \pm 0.02$ & $8.825 \pm 0.034$  & $102.2 \pm 0.2$ & $472.9 \pm 74.29$ \\
+0.5B & Q4\_K\_M & 2,048 / 128 & $20.16 \pm 0.03$ & $7.692 \pm 0.051$  & $118.3 \pm 0.1$ & $558.6 \pm 0.08$ \\
+0.5B & Q4\_K\_M & 2,048 / 512 & $20.21 \pm 0.05$ & $7.440 \pm 0.011$  & $170.2 \pm 0.4$ & $584.1 \pm 0.00$ \\
+0.5B & Q8\_0    & 256 / 128   & $31.10 \pm 0.01$ & $11.443 \pm 0.083$ & $19.4 \pm 0.1$ & $734.1 \pm 0.01$ \\
+0.5B & Q8\_0    & 256 / 512   & $31.18 \pm 0.14$ & $10.772 \pm 0.059$ & $55.8 \pm 0.3$ & $743.0 \pm 0.19$ \\
+0.5B & Q8\_0    & 1,024 / 128 & $26.55 \pm 0.04$ & $9.458 \pm 0.071$  & $52.1 \pm 0.1$ & $734.2 \pm 0.07$ \\
+0.5B & Q8\_0    & 1,024 / 512 & $26.45 \pm 0.07$ & $8.985 \pm 0.089$  & $95.7 \pm 0.7$ & $584.2 \pm 7.12$ \\
+0.5B & Q8\_0    & 2,048 / 128 & $22.40 \pm 0.02$ & $7.734 \pm 0.020$  & $108.0 \pm 0.1$ & $566.7 \pm 0.15$ \\
+0.5B & Q8\_0    & 2,048 / 512 & $22.51 \pm 0.06$ & $7.485 \pm 0.027$  & $159.4 \pm 0.5$ & $619.9 \pm 0.11$ \\
+\midrule
+1.5B & Q4\_K\_M & 256 / 128   & $9.87 \pm 0.02$  & $5.510 \pm 0.037$  & $49.2 \pm 0.2$ & $1{,}210.7 \pm 0.03$ \\
+1.5B & Q4\_K\_M & 256 / 512   & $9.89 \pm 0.03$  & $5.319 \pm 0.031$  & $122.2 \pm 0.5$ & $1{,}154.6 \pm 0.00$ \\
+1.5B & Q4\_K\_M & 1,024 / 128 & $8.90 \pm 0.02$  & $4.694 \pm 0.006$  & $142.3 \pm 0.2$ & $1{,}203.7 \pm 6.19$ \\
+1.5B & Q4\_K\_M & 1,024 / 512 & $8.92 \pm 0.01$  & $4.422 \pm 0.035$  & $230.7 \pm 0.9$ & $1{,}123.7 \pm 49.11$ \\
+1.5B & Q4\_K\_M & 2,048 / 128 & $7.58 \pm 0.09$  & $3.774 \pm 0.004$  & $304.3 \pm 3.2$ & $1{,}115.1 \pm 85.38$ \\
+1.5B & Q4\_K\_M & 2,048 / 512 & $7.63 \pm 0.02$  & $3.659 \pm 0.009$  & $408.3 \pm 0.4$ & $1{,}211.0 \pm 0.09$ \\
+1.5B & Q8\_0    & 256 / 128   & $8.68 \pm 0.02$  & $4.352 \pm 0.007$  & $58.9 \pm 0.1$ & $1{,}879.4 \pm 124.99$ \\
+1.5B & Q8\_0    & 256 / 512   & $8.72 \pm 0.02$  & $4.186 \pm 0.005$  & $151.7 \pm 0.1$ & $1{,}732.2 \pm 23.24$ \\
+1.5B & Q8\_0    & 1,024 / 128 & $7.93 \pm 0.00$  & $3.847 \pm 0.014$  & $162.4 \pm 0.1$ & $1{,}727.8 \pm 0.03$ \\
+1.5B & Q8\_0    & 1,024 / 512 & $7.90 \pm 0.01$  & $3.651 \pm 0.004$  & $269.9 \pm 0.1$ & $1{,}951.6 \pm 0.16$ \\
+1.5B & Q8\_0    & 2,048 / 128 & $6.87 \pm 0.02$  & $3.175 \pm 0.004$  & $338.3 \pm 1.0$ & $1{,}728.6 \pm 37.90$ \\
+1.5B & Q8\_0    & 2,048 / 512 & $6.89 \pm 0.07$  & $3.043 \pm 0.006$  & $465.4 \pm 2.9$ & $1{,}744.9 \pm 33.86$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Input length, request time, memory, and temperature on Android}
+Extending input context from $256 \to 1{,}024 \to 2{,}048$ tokens at $512$ output tokens increases prefill time roughly $10.4\times$--$10.6\times$ (faster than the $8\times$ token increase) and slows decode by $27.6\%$ on 0.5B Q4\_K\_M ($10.282 \to 8.825 \to 7.440$~tok/s) and $31.2\%$ on 1.5B Q4\_K\_M ($5.319 \to 4.422 \to 3.659$~tok/s). Total request wall time rises $2.86\times$ ($59.4 \to 170.2$~s) and $3.34\times$ ($122.2 \to 408.3$~s). Comparing matched cells in docs/controlled-findings.md, Q4\_K\_M reached higher peak HAL SoC temperatures than Q8\_0 across both sizes ($68.1$--$77.6\,^\circ\mathrm{C}$ vs.\ $61.9$--$72.8\,^\circ\mathrm{C}$ on 0.5B; $76.5$--$84.6\,^\circ\mathrm{C}$ vs.\ $72.2$--$76.9\,^\circ\mathrm{C}$ on 1.5B), while all runs began cold ($30.9$--$34.5\,^\circ\mathrm{C}$) with big-core clocks averaging $1.78$--$1.82$~GHz.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures_color/android_decode_throughput.png}
+  \caption{Controlled Android decode throughput ($n=3$ means $\pm$ SD) across input lengths and output budgets.}
+  \label{fig:android_decode}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures_color/android_latency_memory_thermal.png}
+  \caption{Controlled Android prefill time, request wall time, sampled peak RSS, and peak HAL SoC-proxy temperature for $512$ output tokens ($n=3$ means).}
+  \label{fig:android_latency_thermal}
+\end{figure}
+
+\subsection{Controlled Mac results, thermal throttling, and component energy ($n=3$)}
+On the Apple M1 MacBook Air ($108/108$ tasks, $36.869\,^\circ\mathrm{C}$ idle baseline; full 24-configuration table in Appendix~\ref{app:mac}), Q4\_K\_M accelerated decode in \textbf{both} model sizes: $+13.9\%$ to $+27.9\%$ on 0.5B ($89.29$--$116.72$ vs.\ $78.39$--$96.35$~tok/s) and $+44.9\%$ to $+74.4\%$ on 1.5B ($42.34$--$51.81$ vs.\ $26.73$--$33.99$~tok/s), while reducing sampled peak RSS by $150$--$530$~MiB. Unlike Android, Mac CPU execution with Apple Accelerate did not exhibit a 0.5B crossover.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures_color/decode_throughput_n3.png}
+  \caption{Controlled Mac decode throughput ($n=3$ means $\pm$ SD) across all 24 configurations.}
+  \label{fig:mac_decode}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures_color/prefill_throughput_n3.png}
+  \caption{Controlled Mac prefill throughput ($n=3$ means $\pm$ SD) across all 24 configurations.}
+  \label{fig:mac_prefill}
+\end{figure}
+
+Gross component-rail energy (macmon CPU+GPU+ANE) scaled strongly with prompt length and model size: for $512$ output tokens on 1.5B Q4\_K\_M, energy rose from $180.0 \pm 0.8$~J ($256$ in) to $394.4 \pm 18.4$~J ($2{,}048$ in), and up to $428.6 \pm 2.1$~J on 1.5B Q8\_0 ($2{,}048/512$). Our November cooled-vs.-uncooled Mac test showed why thermal gates matter: cooling below $42\,^\circ\mathrm{C}$ boosted 1.5B Q4\_K\_M ($1{,}024/128$) decode by $+51\%$ ($49.8$ vs.\ $32.9$~tok/s) and kept peak die temperature at $71.9\,^\circ\mathrm{C}$ vs.\ $92.8\,^\circ\mathrm{C}$.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures_color/component_request_energy_n3.png}
+  \caption{Gross Mac component-rail energy (CPU+GPU+ANE) for $512$ output tokens ($n=3$ means $\pm$ SD).}
+  \label{fig:mac_energy}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures_color/thermal_stability_timeline.png}
+  \caption{Mac CPU die temperature timeline across all 108 controlled tasks in execution order, showing pre-request gate compliance.}
+  \label{fig:mac_thermal_timeline}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures_color/cooled_vs_hot_comparison.png}
+  \caption{November Mac cooled-start demonstration versus continuous uncooled sweep (exploratory $n=1$ pairs).}
+  \label{fig:mac_cooled}
+\end{figure}
+
+\subsection{KV-cache quantization and monitoring overhead (both devices)}
+We evaluated F16 vs.\ Q8\_0 KV cache on Qwen2.5-1.5B Q4\_K\_M at $2{,}048/128$ ($n=3$). On Android, the F16 baseline values were reused directly from the main-matrix cell for that same configuration, whereas the Q8\_0 KV runs were collected in a separate substudy block. On both platforms, \textbf{Q8\_0 KV cache degraded performance}:
+\begin{itemize}
+  \item \textbf{Android:} Decode dropped $-16.8\%$ ($3.774 \to 3.139$~tok/s), prefill dropped $-5.7\%$ ($7.577 \to 7.148$~tok/s), and wall time rose $+7.6\%$ ($304.3 \to 327.3$~s). Although theoretical cache allocation shrank from $84.00$ to $44.62$~MiB ($-39.4$~MiB), sampled peak RSS was $1{,}115.1 \pm 85.4$~MiB (F16) vs.\ $1{,}171.4 \pm 0.1$~MiB (Q8\_0), showing no observable process-level RSS reduction within repeat variance.
+  \item \textbf{Mac:} Decode fell $-11.0\%$ ($45.10 \pm 0.10 \to 40.14 \pm 0.09$~tok/s) and component energy increased $+32.3\%$ ($219.3 \pm 0.6 \to 290.2 \pm 0.7$~J), while sampled peak RSS decreased by $80.2$~MiB ($1{,}204.1 \pm 85.9 \to 1{,}123.9 \pm 80.0$~MiB).
+\end{itemize}
+Extra CPU work to unpack quantized KV entries during attention is a plausible explanation, though we did not isolate attention-kernel timings. Monitoring overhead was negligible on both devices: on Android ($256/128$), 0.5~Hz ADB polling yielded $10.936 \pm 0.089$ vs.\ $10.744 \pm 0.136$~tok/s paused ($+1.79\%$); on Mac ($256/128$), 1~Hz RSS polling yielded $1.500 \pm 0.004$~s vs.\ $1.505 \pm 0.008$~s off.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures_color/android_kv_and_overhead.png}
+  \caption{Android controlled KV-cache substudy (left) and paired 0.5~Hz ADB sampler overhead (right), $n=3$ means $\pm$ SD.}
+  \label{fig:android_kv_overhead}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures_color/kv_cache_comparison.png}
+  \caption{Mac controlled KV-cache comparison on Qwen2.5-1.5B Q4\_K\_M ($2{,}048/128$, $n=3$ means $\pm$ SD).}
+  \label{fig:mac_kv}
+\end{figure}
+
+\subsection{Held-out prediction quality (WikiText-2 perplexity)}
+To measure predictive quality alongside speed and memory, we ran llama-perplexity across 100 WikiText-2 chunks ($51{,}200$ tokens, ctx=512). Uncertainty values (ppl\_err) are the chunk-level standard errors reported directly by llama-perplexity. As Table~\ref{tab:ppl} shows, Q4\_K\_M incurred only $+3.04\%$ perplexity on 0.5B and $+4.16\%$ on 1.5B relative to Q8\_0, while 1.5B Q4\_K\_M ($10.7529$) still outperformed 0.5B Q8\_0 ($15.8177$) by a wide margin.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{WikiText-2 perplexity across 100 chunks ($51{,}200$ tokens, 512-token context).}
+\label{tab:ppl}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Checkpoint} & \textbf{Q8\_0 PPL ($\pm$ SE)} & \textbf{Q4\_K\_M PPL ($\pm$ SE)} & \textbf{Relative increase} \\
+\midrule
+Qwen2.5-0.5B-Instruct & $15.8177 \pm 0.28682$ & $16.2989 \pm 0.29614$ & $+3.04\%$ \\
+Qwen2.5-1.5B-Instruct & $10.3232 \pm 0.17138$ & $10.7529 \pm 0.17952$ & $+4.16\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cross-device perspective (controlled $n=3$)}
+Figure~\ref{fig:two_device} compares the controlled $n=3$ means and sample SDs across both devices at the largest workload ($2{,}048/512$, F16 KV). Across all 24 matched configurations, the Apple M1 decodes $5.8\times$--$14.0\times$ faster and prefills $16.2\times$--$24.3\times$ faster than the Unisoc~T612 phone. Because the two platforms differ in CPU microarchitecture, memory bus width, BLAS kernels (Accelerate vs.\ NDK Clang), OS, and power state, these ratios describe complete device-software systems rather than isolated hardware effects.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures_color/controlled_two_device_comparison.png}
+  \caption{Controlled two-device comparison at the largest workload ($2{,}048/512$, F16 KV, $n=3$ means $\pm$ sample SD on both devices).}
+  \label{fig:two_device}
+\end{figure}
+
+\section{Implications and Insights}
+\subsection{Deployment choices}
+\begin{itemize}
+  \item \textbf{Match quantization to model size and device:} On the T612 phone, 1.5B Q4\_K\_M is the clear winner for speed, memory, and (from our Mac WikiText-2 runs) low perplexity cost ($+4.16\%$). On 0.5B, Q8\_0 is faster for prefill ($+11$--$17\%$) on ARMv8.2 DOTPROD, while Q4\_K\_M saves about $110$~MiB of sampled RSS. On the Apple M1, Q4\_K\_M is faster at both sizes.
+  \item \textbf{Set realistic limits on prompt length:} At $2{,}048/512$, 1.5B Q4\_K\_M takes $408.3$~s ($\approx 6.8$~min) on Android compared to $27.0$~s on the M1. Trimming input context or retrieving only relevant passages improves responsiveness far more than switching weight formats.
+  \item \textbf{Be cautious with KV-cache quantization on CPUs:} Compressing the KV cache to Q8\_0 slowed decode on both Android ($-16.8\%$) and Mac ($-11.0\%$) and increased Mac component energy by $+32.3\%$ at $2{,}048/128$. Unless a runtime has native quantized-attention kernels or context lengths are much larger, keeping F16 KV cache is faster here.
+  \item \textbf{Cooling before each run changed our conclusions:} Running models back-to-back in November hid the 0.5B pattern behind heat and CPU frequency drops. Letting the devices cool before each run and randomizing the test order reduced the thermal effects of earlier runs, allowing us to see how quantization performance actually varied with model size on Android.
+\end{itemize}
+
+\subsection{Limitations and priority next experiments}
+\textbf{External validity.} Our results apply to CPU-only execution (4 threads) on one realme~RMX3930 and one M1 MacBook Air, two Qwen2.5 checkpoints, and fixed token budgets; GPU/NPU backends, concurrent users, and other runtimes were not tested. \textbf{Statistical limits.} Three repeats per configuration improve substantially over $n=1$ but are still a small sample; our SDs describe within-session spread rather than formal confidence intervals, and multi-hour runs may retain slow environmental drift since ambient room temperature was not recorded. \textbf{Measurement boundaries.} Pre-request cooling controls the starting temperature rather than holding temperature or DVFS clocks constant during long requests; Android temperature comes from a HAL proxy; sampled RSS reflects low-cadence polling including mapped file pages rather than lifetime peak private-dirty memory; no operator profiler or DRAM counter was used; and Android inference energy could not be measured under non-root USB charging. \textbf{Scope limits.} WikiText-2 perplexity measures language-modeling loss rather than instruction-following accuracy.
+
+Next steps we would prioritize are: (1) adding an external USB power meter to measure Android joules per token; (2) running simpleperf kernel profiling to test whether Q4\_K\_M unpacking explains the 0.5B Android result; (3) sampling PSS/private-dirty memory at higher frequency; and (4) testing Metal/Vulkan GPU backends alongside instruction-following benchmarks.
+
+\section{Conclusion}
+We ran a controlled CPU profiling study of Qwen2.5-0.5B and Qwen2.5-1.5B instruction models (Q4\_K\_M and Q8\_0) on an Apple M1 MacBook Air ($108/108$ tasks) and a realme~RMX3930 Android phone ($72/72$ main runs plus substudies), paired with WikiText-2 perplexity evaluation ($51{,}200$ tokens). By letting both devices cool before each run and randomizing the test order, we reduced the thermal effects of previous runs and observed how quantization behavior changed with model size on Android: Q4\_K\_M won clearly at 1.5B, while Q8\_0 matched or beat Q4\_K\_M at 0.5B. Meanwhile, Q8\_0 KV-cache compression slowed decode on both CPUs. Overall, the benefits of quantization on edge CPUs depend on the workload, runtime implementation, and model size, and controlling the starting thermal state is essential to measuring those trade-offs accurately.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Controlled Apple M1 MacBook Air Main Matrix ($n=3$)}
+\label{app:mac}
+Table~\ref{tab:mac_24} provides the complete 24-configuration controlled Mac dataset ($n=3$ mean $\pm$ sample SD) corresponding to the Android matrix in Table~\ref{tab:android_24}, including gross component-rail energy (CPU+GPU+ANE) from macmon.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\caption{Controlled Mac main matrix ($n=3$ mean $\pm$ sample SD).}
+\label{tab:mac_24}
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Quant.} & \textbf{In / Out} & \textbf{Prefill (tok/s)} & \textbf{Decode (tok/s)} & \textbf{Wall (s)} & \textbf{Peak RSS (MiB)} & \textbf{Energy (J)} \\
+\midrule
+0.5B & Q4\_K\_M & 256 / 128   & $648.53 \pm 3.69$ & $116.72 \pm 0.71$ & $1.49 \pm 0.01$  & $589.3 \pm 0.1$   & $13.5 \pm 0.4$ \\
+0.5B & Q4\_K\_M & 256 / 512   & $648.19 \pm 3.88$ & $112.58 \pm 0.23$ & $4.95 \pm 0.01$  & $576.2 \pm 2.3$   & $77.5 \pm 0.6$ \\
+0.5B & Q4\_K\_M & 1,024 / 128 & $503.80 \pm 2.02$ & $104.43 \pm 0.38$ & $3.26 \pm 0.01$  & $570.2 \pm 0.1$   & $36.7 \pm 0.4$ \\
+0.5B & Q4\_K\_M & 1,024 / 512 & $510.12 \pm 2.61$ & $100.96 \pm 0.35$ & $7.08 \pm 0.01$  & $568.7 \pm 0.1$   & $107.4 \pm 0.3$ \\
+0.5B & Q4\_K\_M & 2,048 / 128 & $396.20 \pm 0.62$ & $91.95 \pm 0.12$  & $6.56 \pm 0.01$  & $582.9 \pm 9.7$   & $89.5 \pm 0.2$ \\
+0.5B & Q4\_K\_M & 2,048 / 512 & $396.88 \pm 0.82$ & $89.29 \pm 0.15$  & $10.90 \pm 0.02$ & $588.6 \pm 5.2$   & $172.3 \pm 0.4$ \\
+0.5B & Q8\_0    & 256 / 128   & $638.76 \pm 7.30$ & $96.35 \pm 1.02$  & $1.73 \pm 0.01$  & $751.8 \pm 0.0$   & $13.2 \pm 0.2$ \\
+0.5B & Q8\_0    & 256 / 512   & $650.22 \pm 4.06$ & $94.84 \pm 0.65$  & $5.80 \pm 0.04$  & $749.1 \pm 0.0$   & $68.3 \pm 0.4$ \\
+0.5B & Q8\_0    & 1,024 / 128 & $509.93 \pm 1.95$ & $89.99 \pm 0.29$  & $3.43 \pm 0.01$  & $736.8 \pm 0.1$   & $34.9 \pm 0.3$ \\
+0.5B & Q8\_0    & 1,024 / 512 & $502.39 \pm 1.23$ & $78.91 \pm 0.11$  & $8.53 \pm 0.01$  & $790.5 \pm 0.0$   & $108.4 \pm 0.0$ \\
+0.5B & Q8\_0    & 2,048 / 128 & $396.35 \pm 0.66$ & $80.35 \pm 0.22$  & $6.76 \pm 0.01$  & $764.5 \pm 0.1$   & $87.1 \pm 0.5$ \\
+0.5B & Q8\_0    & 2,048 / 512 & $397.53 \pm 1.49$ & $78.39 \pm 0.05$  & $11.69 \pm 0.02$ & $741.7 \pm 2.4$   & $161.3 \pm 0.1$ \\
+\midrule
+1.5B & Q4\_K\_M & 256 / 128   & $176.16 \pm 2.67$ & $50.81 \pm 4.03$  & $3.99 \pm 0.23$  & $1{,}252.5 \pm 0.4$ & $47.9 \pm 3.1$ \\
+1.5B & Q4\_K\_M & 256 / 512   & $178.45 \pm 0.82$ & $51.81 \pm 0.07$  & $11.32 \pm 0.01$ & $1{,}271.0 \pm 0.0$ & $180.0 \pm 0.8$ \\
+1.5B & Q4\_K\_M & 1,024 / 128 & $160.11 \pm 0.04$ & $49.43 \pm 0.13$  & $8.99 \pm 0.01$  & $1{,}268.8 \pm 0.0$ & $104.4 \pm 0.4$ \\
+1.5B & Q4\_K\_M & 1,024 / 512 & $157.58 \pm 2.17$ & $46.40 \pm 2.61$  & $17.56 \pm 0.73$ & $1{,}252.7 \pm 0.6$ & $259.8 \pm 12.4$ \\
+1.5B & Q4\_K\_M & 2,048 / 128 & $138.11 \pm 0.42$ & $45.10 \pm 0.10$  & $17.67 \pm 0.04$ & $1{,}204.1 \pm 85.9$ & $219.3 \pm 0.6$ \\
+1.5B & Q4\_K\_M & 2,048 / 512 & $137.82 \pm 2.14$ & $42.34 \pm 2.81$  & $27.00 \pm 1.05$ & $1{,}257.7 \pm 6.8$ & $394.4 \pm 18.4$ \\
+1.5B & Q8\_0    & 256 / 128   & $197.21 \pm 1.09$ & $33.99 \pm 0.18$  & $5.07 \pm 0.02$  & $1{,}703.7 \pm 28.5$ & $52.0 \pm 0.4$ \\
+1.5B & Q8\_0    & 256 / 512   & $124.06 \pm 50.04$ & $33.43 \pm 0.21$ & $17.72 \pm 1.24$ & $1{,}692.3 \pm 13.7$ & $211.4 \pm 2.5$ \\
+1.5B & Q8\_0    & 1,024 / 128 & $161.78 \pm 14.10$ & $28.34 \pm 0.79$ & $10.89 \pm 0.71$ & $1{,}703.0 \pm 8.0$ & $111.9 \pm 2.3$ \\
+1.5B & Q8\_0    & 1,024 / 512 & $167.60 \pm 9.43$ & $32.03 \pm 0.03$  & $22.11 \pm 0.34$ & $1{,}717.6 \pm 5.3$ & $269.3 \pm 0.2$ \\
+1.5B & Q8\_0    & 2,048 / 128 & $147.80 \pm 3.21$ & $30.69 \pm 0.02$  & $18.03 \pm 0.30$ & $1{,}733.8 \pm 2.8$ & $199.8 \pm 0.6$ \\
+1.5B & Q8\_0    & 2,048 / 512 & $139.45 \pm 4.87$ & $26.73 \pm 0.24$  & $33.86 \pm 0.64$ & $1{,}739.5 \pm 6.5$ & $428.6 \pm 2.1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

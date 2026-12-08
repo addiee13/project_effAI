@@ -94,6 +94,10 @@ results/android-20261206-controlled/sensors.jsonl
 /PROJECT_PROPOSAL.md
 /MODEL_RECOMMENDATIONS.md
 /PRESENTATION_AND_SUBMISSION_REQUIREMENTS.md
-/deliverables/
-
 deliverables/demo/*.mp4
+deliverables/report/*.aux
+deliverables/report/*.bbl
+deliverables/report/*.blg
+deliverables/report/*.log
+deliverables/report/*.out
+deliverables/report/rendered_pages/
